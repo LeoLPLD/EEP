@@ -87,16 +87,16 @@
                     EN
                 </div>
                 <div>
-                    <div class="font-bold text-sm sm:text-base leading-tight tracking-tight text-slate-900 dark:text-white">
-                        TOEIC & English Prep
+                    <div class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        TOEIC &amp; English Prep
                     </div>
-                    <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
-                        Daily Quiz · TOEIC & B2/C1
+                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        Daily B2/C1 · ENSEIRB &amp; TOEIC
                     </div>
                 </div>
             </button>
 
-            <!-- Contrôles de droite : Streak, Stats, Thème -->
+            <!-- Contrôles de droite : Streak, Compte, Stats, Thème -->
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <!-- Badge Streak -->
                 <div id="header-streak" title="Série de jours consécutifs" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs sm:text-sm font-bold">
@@ -104,6 +104,15 @@
                     <span id="streak-count">0</span>
                     <span class="hidden sm:inline font-medium text-amber-600/90 dark:text-amber-300/90">j</span>
                 </div>
+
+                <!-- Bouton Compte / Connexion -->
+                <button id="btn-open-auth" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 border border-transparent transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm" aria-label="Compte et synchronisation">
+                    <span id="auth-btn-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <svg id="auth-btn-icon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span id="auth-btn-label" class="max-w-[90px] sm:max-w-[130px] truncate">Connexion</span>
+                </button>
 
                 <!-- Bouton Statistiques -->
                 <button id="btn-open-stats" class="p-2 sm:px-3 sm:py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all flex items-center gap-1.5 text-sm font-medium" aria-label="Voir mes statistiques">
@@ -133,6 +142,33 @@
 
         <!-- VUE 1 : ACCUEIL / TABLEAU DE BORD QUOTIDIEN -->
         <section id="view-home" class="space-y-6 animate-fade-slide">
+            <!-- Bandeau Compte & Synchronisation multi-appareils -->
+            <div id="sync-banner" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="sync-banner-icon" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div id="sync-banner-title" class="text-sm font-bold text-slate-900 dark:text-white truncate">
+                            Garde ta win streak sur tous tes appareils
+                        </div>
+                        <div id="sync-banner-sub" class="text-xs text-slate-500 dark:text-slate-400">
+                            Crée un compte en quelques secondes (pseudo + mot de passe) pour synchroniser ta progression.
+                        </div>
+                    </div>
+                </div>
+                <div id="sync-banner-actions" class="flex items-center gap-2 shrink-0">
+                    <button id="btn-banner-login" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors">
+                        Connexion
+                    </button>
+                    <button id="btn-banner-register" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 text-xs font-bold transition-colors">
+                        Inscription
+                    </button>
+                </div>
+            </div>
+
             <!-- Sélecteur de programme (Complet / 100% TOEIC / Scientifique B2-C1) -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shadow-sm">
                 <div class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
@@ -528,7 +564,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div>
                     <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Tes statistiques</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Sauvegardées localement sur cet appareil</p>
+                    <p id="stats-storage-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Mode invité · Connecte-toi pour synchroniser sur tous tes appareils</p>
                 </div>
                 <button id="btn-close-stats" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fermer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -577,6 +613,143 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL COMPTE (CONNEXION / INSCRIPTION / PROFIL) ==================== -->
+    <div id="modal-auth" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+        <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5 animate-fade-slide">
+            <!-- En-tête modal -->
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div>
+                    <h2 id="auth-modal-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Compte & Synchronisation</h2>
+                    <p id="auth-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Conserve ta win streak et tes stats sur tous tes appareils</p>
+                </div>
+                <button id="btn-close-auth" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fermer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Vue Déconnecté : Onglets Connexion / Inscription -->
+            <div id="auth-logged-out-view" class="space-y-4">
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
+                    <button id="tab-login" type="button" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all">
+                        Connexion
+                    </button>
+                    <button id="tab-register" type="button" class="py-2 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Inscription
+                    </button>
+                </div>
+
+                <!-- Message d'erreur ou d'info inline -->
+                <div id="auth-feedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold border"></div>
+
+                <form id="auth-form" class="space-y-3.5" autocomplete="off">
+                    <div class="space-y-1.5">
+                        <label for="auth-username" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                            Nom d'utilisateur
+                        </label>
+                        <input id="auth-username" type="text" required minlength="3" maxlength="20" placeholder="ex: lucas_enseirb"
+                            class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500">
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500">3 à 20 caractères (lettres, chiffres, _ ou -).</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="auth-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                            Mot de passe
+                        </label>
+                        <div class="relative">
+                            <input id="auth-password" type="password" required minlength="4" maxlength="64" placeholder="••••••••"
+                                class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pl-3.5 pr-10 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500">
+                            <button id="btn-toggle-pwd" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Afficher ou masquer le mot de passe">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="auth-confirm-group" class="hidden space-y-1.5">
+                        <label for="auth-password-confirm" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                            Confirmer le mot de passe
+                        </label>
+                        <input id="auth-password-confirm" type="password" maxlength="64" placeholder="••••••••"
+                            class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500">
+                    </div>
+
+                    <p id="auth-merge-note" class="hidden text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2">
+                        Ta progression actuelle (win streak, score et questions vues) sera automatiquement transférée sur ce nouveau compte.
+                    </p>
+
+                    <button id="btn-auth-submit" type="submit" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white disabled:opacity-50 text-white dark:text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                        <span id="btn-auth-submit-text">Se connecter</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Vue Connecté : Profil & Synchronisation -->
+            <div id="auth-logged-in-view" class="hidden space-y-4">
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 p-4 flex items-center gap-3.5">
+                    <div id="profile-avatar" class="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 flex items-center justify-center font-extrabold text-base shrink-0">
+                        EN
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span id="profile-username" class="font-extrabold text-base text-slate-900 dark:text-white truncate">@utilisateur</span>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                Synchronisé
+                            </span>
+                        </div>
+                        <p id="profile-sync-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Win streak et stats sauvegardés en temps réel
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 text-center">
+                        <div id="profile-streak" class="text-2xl font-extrabold text-amber-500">0 j</div>
+                        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Win streak active</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 text-center">
+                        <div id="profile-quizzes" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</div>
+                        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Quiz synchronisés</div>
+                    </div>
+                </div>
+
+                <!-- Changement de mot de passe (repliable) -->
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-3">
+                    <button id="btn-toggle-change-pwd" type="button" class="w-full flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
+                        <span>Modifier mon mot de passe</span>
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    <form id="change-pwd-form" class="hidden space-y-2.5 pt-1">
+                        <div id="change-pwd-feedback" class="hidden rounded-xl px-3 py-2 text-xs font-semibold border"></div>
+                        <input id="current-password" type="password" required placeholder="Mot de passe actuel"
+                            class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        <input id="new-password" type="password" required minlength="4" maxlength="64" placeholder="Nouveau mot de passe (min. 4 caractères)"
+                            class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        <button id="btn-save-new-pwd" type="submit" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 text-xs font-bold transition-colors">
+                            Enregistrer le nouveau mot de passe
+                        </button>
+                    </form>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button id="btn-logout" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold transition-colors">
+                        Se déconnecter
+                    </button>
+                    <button id="btn-close-auth-bottom" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
+                        Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-4 transition-all duration-300">
         <div id="toast-content" class="px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl flex items-center gap-2">
@@ -590,7 +763,11 @@
     </footer>
 
     <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         /**
          * SOCLE DE 70 QUESTIONS AUTHENTIQUES NIVEAU B2/C1 (TYPE TOEIC & CONCOURS ÉCOLES D'INGÉNIEURS)
          * Complété dynamiquement par le moteur grammatical ci-dessous pour atteindre 1 350 questions uniques.
@@ -3202,16 +3379,455 @@
         const QUESTION_BANK = buildExtendedQuestionBank();
 
         // =========================================================================
-        // GESTION DE LA DATE, DU GÉNÉRATEUR DÉTERMINISTE ET DU STOCKAGE LOCAL
+        // GESTION DE LA DATE, DU GÉNÉRATEUR DÉTERMINISTE ET DU STOCKAGE CLOUD
         // =========================================================================
 
-        const STORAGE_KEY = 'enseirb_english_daily_v2';
         const QUESTIONS_PER_QUIZ = 10;
         const TOEIC_QUESTION_SECONDS = 30;
         const TOEIC_EXAM_QUESTIONS = 30;
         const TOEIC_EXAM_SECONDS = 15 * 60;
         const ENSEIRB_EXAM_QUESTIONS = 40;
         const ENSEIRB_EXAM_SECONDS = 20 * 60;
+
+        // État cloud & authentification par nom d'utilisateur / mot de passe
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let fbApp = null;
+        let fbAuth = null;
+        let db = null;
+        let firebaseUser = null;
+        let cloudReady = false;
+        let activeAccount = null; // { username, normalizedUsername, salt, passwordHash }
+        let unsubscribeAccount = null;
+        let lastLocalWriteId = null;
+        let authModalMode = 'login'; // 'login' | 'register'
+
+        /** Retourne l'objet de progression par défaut */
+        function getDefaultUserData() {
+            return {
+                theme: 'dark',
+                track: 'all',
+                autoTranslation: false,
+                timerEnabled: false,
+                practiceLength: 10,
+                totalQuizzes: 0,
+                totalAnswered: 0,
+                totalCorrect: 0,
+                bestScore: null,
+                dailyHistory: {},
+                categoryStats: {},
+                seenIds: []
+            };
+        }
+
+        /** Normalise un objet de progression chargé depuis le cloud */
+        function sanitizeUserData(raw) {
+            const defaults = getDefaultUserData();
+            if (!raw || typeof raw !== 'object') return defaults;
+            return {
+                ...defaults,
+                ...raw,
+                track: ['all', 'toeic', 'tech'].includes(raw.track) ? raw.track : 'all',
+                practiceLength: [10, 20, 30].includes(raw.practiceLength) ? raw.practiceLength : 10,
+                dailyHistory: raw.dailyHistory && typeof raw.dailyHistory === 'object' ? raw.dailyHistory : {},
+                categoryStats: raw.categoryStats && typeof raw.categoryStats === 'object' ? raw.categoryStats : {},
+                seenIds: Array.isArray(raw.seenIds) ? raw.seenIds : []
+            };
+        }
+
+        /** Allège l'historique quotidien avant écriture cloud (garde le corrigé détaillé des 7 derniers jours) */
+        function compactDailyHistory(dailyHistory) {
+            const result = {};
+            const cutoff = new Date();
+            cutoff.setDate(cutoff.getDate() - 7);
+            const cutoffKey = getDateKey(cutoff);
+
+            Object.entries(dailyHistory || {}).forEach(([dateKey, entry]) => {
+                if (!entry || typeof entry !== 'object') return;
+                if (dateKey >= cutoffKey && Array.isArray(entry.records)) {
+                    result[dateKey] = {
+                        score: entry.score || 0,
+                        total: entry.total || QUESTIONS_PER_QUIZ,
+                        records: entry.records
+                    };
+                } else {
+                    result[dateKey] = {
+                        score: entry.score || 0,
+                        total: entry.total || QUESTIONS_PER_QUIZ
+                    };
+                }
+            });
+            return result;
+        }
+
+        /** Génère un sel aléatoire hexadécimal */
+        function generateSalt() {
+            const bytes = new Uint8Array(16);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        /** Implémentation SHA-256 pure JS (fallback garanti si crypto.subtle est indisponible) */
+        function sha256FallbackHex(ascii) {
+            const bytes = new TextEncoder().encode(ascii);
+            const K = [
+                0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+                0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+                0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+                0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+                0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+                0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+                0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+                0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+            ];
+            let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+            const bitLen = bytes.length * 8;
+            const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+            const padded = new Uint8Array(paddedLen);
+            padded.set(bytes);
+            padded[bytes.length] = 0x80;
+            const view = new DataView(padded.buffer);
+            view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+            view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+            const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+            const W = new Uint32Array(64);
+            for (let offset = 0; offset < paddedLen; offset += 64) {
+                for (let i = 0; i < 16; i++) W[i] = view.getUint32(offset + i * 4, false);
+                for (let i = 16; i < 64; i++) {
+                    const s0 = rotr(7, W[i - 15]) ^ rotr(18, W[i - 15]) ^ (W[i - 15] >>> 3);
+                    const s1 = rotr(17, W[i - 2]) ^ rotr(19, W[i - 2]) ^ (W[i - 2] >>> 10);
+                    W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+                }
+                let [a, b, c, d, e, f, g, h] = H;
+                for (let i = 0; i < 64; i++) {
+                    const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+                    const ch = (e & f) ^ ((~e) & g);
+                    const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+                    const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const temp2 = (S0 + maj) >>> 0;
+                    h = g; g = f; f = e; e = (d + temp1) >>> 0;
+                    d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+                }
+                H = [(H[0] + a) >>> 0, (H[1] + b) >>> 0, (H[2] + c) >>> 0, (H[3] + d) >>> 0,
+                     (H[4] + e) >>> 0, (H[5] + f) >>> 0, (H[6] + g) >>> 0, (H[7] + h) >>> 0];
+            }
+            return H.map(v => v.toString(16).padStart(8, '0')).join('');
+        }
+
+        /** Hash SHA-256 sécurisé d'un mot de passe salé */
+        async function hashPassword(salt, password) {
+            const payload = `${salt}:${password}`;
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {
+                // Bascule sur l'implémentation JS identique
+            }
+            return sha256FallbackHex(payload);
+        }
+
+        /** Valide et normalise un nom d'utilisateur */
+        function validateUsername(rawName) {
+            const trimmed = (rawName || '').trim();
+            if (trimmed.length < 3 || trimmed.length > 20) {
+                return { ok: false, error: "Le nom d'utilisateur doit contenir entre 3 et 20 caractères." };
+            }
+            if (!/^[a-zA-Z0-9_-]+$/.test(trimmed)) {
+                return { ok: false, error: "Utilise uniquement des lettres, chiffres, tirets (-) ou underscores (_)." };
+            }
+            return { ok: true, display: trimmed, normalized: trimmed.toLowerCase() };
+        }
+
+        /** Références Firestore strictement conformes aux chemins autorisés */
+        function getAccountDocRef(normalizedUsername) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'accounts', normalizedUsername);
+        }
+        function getPrivateSessionDocRef() {
+            return doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'session', 'current');
+        }
+        function getPrivateGuestDocRef() {
+            return doc(db, 'artifacts', appId, 'users', firebaseUser.uid, 'guest', 'state');
+        }
+
+        /** Détache l'écoute temps réel du compte actif */
+        function stopAccountSubscription() {
+            if (typeof unsubscribeAccount === 'function') {
+                unsubscribeAccount();
+                unsubscribeAccount = null;
+            }
+        }
+
+        /** Écoute en temps réel les modifications du compte depuis d'autres appareils */
+        function subscribeToActiveAccount(normalizedUsername) {
+            stopAccountSubscription();
+            if (!db || !firebaseUser) return;
+            const ref = getAccountDocRef(normalizedUsername);
+            unsubscribeAccount = onSnapshot(
+                ref,
+                (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data();
+                    if (!activeAccount || activeAccount.normalizedUsername !== normalizedUsername) return;
+                    // Ignore l'écho de notre propre écriture locale
+                    if (data.lastWriteId && data.lastWriteId === lastLocalWriteId) return;
+                    if (data.progress) {
+                        userData = sanitizeUserData(data.progress);
+                        applyTheme();
+                        renderHome();
+                        updateAuthUI();
+                    }
+                },
+                (err) => {
+                    console.warn("Erreur de synchronisation temps réel :", err);
+                }
+            );
+        }
+
+        /** Initialise l'authentification cloud puis restaure la session ou le profil invité */
+        async function initCloudAuth() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    cloudReady = false;
+                    updateAuthUI();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                fbApp = initializeApp(firebaseConfig);
+                fbAuth = getAuth(fbApp);
+                db = getFirestore(fbApp);
+
+                // Authentification obligatoire avant toute requête
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+                    firebaseUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(fbAuth);
+                    firebaseUser = cred.user;
+                }
+                cloudReady = Boolean(firebaseUser && db);
+
+                if (cloudReady) {
+                    await restoreCloudSession();
+                }
+            } catch (err) {
+                console.warn("Initialisation cloud indisponible :", err);
+                cloudReady = false;
+            } finally {
+                applyTheme();
+                renderHome();
+                updateAuthUI();
+            }
+        }
+
+        /** Restaure automatiquement le compte connecté sur cet appareil (ou la progression invitée) */
+        async function restoreCloudSession() {
+            if (!db || !firebaseUser) return;
+            try {
+                const sessionSnap = await getDoc(getPrivateSessionDocRef());
+                if (sessionSnap.exists()) {
+                    const sess = sessionSnap.data();
+                    if (sess && sess.normalizedUsername && sess.passwordHash) {
+                        const accSnap = await getDoc(getAccountDocRef(sess.normalizedUsername));
+                        if (accSnap.exists()) {
+                            const acc = accSnap.data();
+                            if (acc.passwordHash === sess.passwordHash) {
+                                activeAccount = {
+                                    username: acc.username,
+                                    normalizedUsername: acc.normalizedUsername,
+                                    salt: acc.salt,
+                                    passwordHash: acc.passwordHash
+                                };
+                                userData = sanitizeUserData(acc.progress);
+                                subscribeToActiveAccount(acc.normalizedUsername);
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                // Sinon, charge l'éventuelle progression invitée liée à cet appareil
+                const guestSnap = await getDoc(getPrivateGuestDocRef());
+                if (guestSnap.exists()) {
+                    const guest = guestSnap.data();
+                    if (guest && guest.progress) {
+                        userData = sanitizeUserData(guest.progress);
+                    }
+                }
+            } catch (err) {
+                console.warn("Impossible de restaurer la session :", err);
+            }
+        }
+
+        /** Inscription d'un nouveau compte (nom d'utilisateur + mot de passe) */
+        async function registerAccount(rawUsername, password) {
+            if (!db || !firebaseUser) {
+                throw new Error("Service de synchronisation indisponible pour le moment.");
+            }
+            const check = validateUsername(rawUsername);
+            if (!check.ok) throw new Error(check.error);
+            if (!password || password.length < 4) {
+                throw new Error("Le mot de passe doit contenir au moins 4 caractères.");
+            }
+
+            const accRef = getAccountDocRef(check.normalized);
+            const existing = await getDoc(accRef);
+            if (existing.exists()) {
+                throw new Error("Ce nom d'utilisateur est déjà pris. Choisis-en un autre ou connecte-toi.");
+            }
+
+            const salt = generateSalt();
+            const passwordHash = await hashPassword(salt, password);
+            const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            lastLocalWriteId = writeId;
+
+            const cleanProgress = {
+                ...sanitizeUserData(userData),
+                dailyHistory: compactDailyHistory(userData.dailyHistory)
+            };
+
+            await setDoc(accRef, {
+                username: check.display,
+                normalizedUsername: check.normalized,
+                salt,
+                passwordHash,
+                progress: cleanProgress,
+                createdAt: Date.now(),
+                updatedAt: Date.now(),
+                lastWriteId: writeId
+            });
+
+            await setDoc(getPrivateSessionDocRef(), {
+                username: check.display,
+                normalizedUsername: check.normalized,
+                passwordHash,
+                updatedAt: Date.now()
+            });
+
+            activeAccount = {
+                username: check.display,
+                normalizedUsername: check.normalized,
+                salt,
+                passwordHash
+            };
+            subscribeToActiveAccount(check.normalized);
+        }
+
+        /** Connexion à un compte existant depuis n'importe quel appareil */
+        async function loginAccount(rawUsername, password) {
+            if (!db || !firebaseUser) {
+                throw new Error("Service de synchronisation indisponible pour le moment.");
+            }
+            const check = validateUsername(rawUsername);
+            if (!check.ok) throw new Error("Nom d'utilisateur ou mot de passe incorrect.");
+            if (!password) throw new Error("Veuillez saisir votre mot de passe.");
+
+            const accRef = getAccountDocRef(check.normalized);
+            const snap = await getDoc(accRef);
+            if (!snap.exists()) {
+                throw new Error("Aucun compte trouvé avec ce nom d'utilisateur.");
+            }
+
+            const acc = snap.data();
+            const computedHash = await hashPassword(acc.salt || '', password);
+            if (computedHash !== acc.passwordHash) {
+                throw new Error("Mot de passe incorrect.");
+            }
+
+            await setDoc(getPrivateSessionDocRef(), {
+                username: acc.username,
+                normalizedUsername: acc.normalizedUsername,
+                passwordHash: acc.passwordHash,
+                updatedAt: Date.now()
+            });
+
+            activeAccount = {
+                username: acc.username,
+                normalizedUsername: acc.normalizedUsername,
+                salt: acc.salt,
+                passwordHash: acc.passwordHash
+            };
+            userData = sanitizeUserData(acc.progress);
+            subscribeToActiveAccount(acc.normalizedUsername);
+        }
+
+        /** Modification du mot de passe du compte connecté */
+        async function changeAccountPassword(currentPassword, newPassword) {
+            if (!db || !firebaseUser || !activeAccount) {
+                throw new Error("Tu dois être connecté pour modifier ton mot de passe.");
+            }
+            if (!newPassword || newPassword.length < 4) {
+                throw new Error("Le nouveau mot de passe doit contenir au moins 4 caractères.");
+            }
+            const currentHash = await hashPassword(activeAccount.salt, currentPassword);
+            if (currentHash !== activeAccount.passwordHash) {
+                throw new Error("Le mot de passe actuel est incorrect.");
+            }
+
+            const newSalt = generateSalt();
+            const newHash = await hashPassword(newSalt, newPassword);
+            const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            lastLocalWriteId = writeId;
+
+            const accRef = getAccountDocRef(activeAccount.normalizedUsername);
+            const cleanProgress = {
+                ...sanitizeUserData(userData),
+                dailyHistory: compactDailyHistory(userData.dailyHistory)
+            };
+
+            await setDoc(accRef, {
+                username: activeAccount.username,
+                normalizedUsername: activeAccount.normalizedUsername,
+                salt: newSalt,
+                passwordHash: newHash,
+                progress: cleanProgress,
+                updatedAt: Date.now(),
+                lastWriteId: writeId
+            }, { merge: true });
+
+            await setDoc(getPrivateSessionDocRef(), {
+                username: activeAccount.username,
+                normalizedUsername: activeAccount.normalizedUsername,
+                passwordHash: newHash,
+                updatedAt: Date.now()
+            });
+
+            activeAccount.salt = newSalt;
+            activeAccount.passwordHash = newHash;
+        }
+
+        /** Déconnexion du compte actif */
+        async function logoutAccount() {
+            stopAccountSubscription();
+            const preservedTheme = userData.theme;
+            activeAccount = null;
+            userData = getDefaultUserData();
+            userData.theme = preservedTheme;
+
+            if (db && firebaseUser) {
+                try {
+                    await deleteDoc(getPrivateSessionDocRef());
+                    const guestSnap = await getDoc(getPrivateGuestDocRef());
+                    if (guestSnap.exists() && guestSnap.data().progress) {
+                        userData = sanitizeUserData(guestSnap.data().progress);
+                    }
+                } catch (err) {
+                    console.warn("Erreur lors de la déconnexion :", err);
+                }
+            }
+
+            applyTheme();
+            renderHome();
+            updateAuthUI();
+            closeAuthModal();
+            showToast("Déconnecté. Tu peux te reconnecter à tout moment.");
+        }
 
         /** Retourne le pool de questions correspondant au programme choisi ('all', 'toeic' ou 'tech') */
         function getPoolForTrack(track = 'all') {
@@ -3449,46 +4065,40 @@
             return pool.slice(0, Math.min(count, pool.length)).map(q => shuffleQuestionOptions(q));
         }
 
-        /** Charge les données utilisateur depuis localStorage avec valeurs par défaut (thème gris anthracite) */
+        /** Charge les données par défaut en mémoire (la restauration cloud se fait dans initCloudAuth) */
         function loadUserData() {
-            const defaults = {
-                theme: 'dark',
-                track: 'all',
-                autoTranslation: false,
-                timerEnabled: false,
-                practiceLength: 10,
-                totalQuizzes: 0,
-                totalAnswered: 0,
-                totalCorrect: 0,
-                bestScore: null,
-                dailyHistory: {},
-                categoryStats: {},
-                seenIds: []
-            };
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return defaults;
-                const parsed = JSON.parse(raw);
-                return {
-                    ...defaults,
-                    ...parsed,
-                    track: ['all', 'toeic', 'tech'].includes(parsed.track) ? parsed.track : 'all',
-                    practiceLength: [10, 20, 30].includes(parsed.practiceLength) ? parsed.practiceLength : 10,
-                    dailyHistory: parsed.dailyHistory || {},
-                    categoryStats: parsed.categoryStats || {},
-                    seenIds: Array.isArray(parsed.seenIds) ? parsed.seenIds : []
-                };
-            } catch (e) {
-                return defaults;
-            }
+            return getDefaultUserData();
         }
 
-        /** Enregistre les données utilisateur dans localStorage */
+        /** Sauvegarde les données utilisateur dans le cloud (compte connecté ou profil invité) */
         function saveUserData(data) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            } catch (e) {
-                // Ignore les erreurs de quota éventuelles en mode navigation privée
+            if (!db || !firebaseUser) return;
+            const cleanProgress = {
+                ...sanitizeUserData(data),
+                dailyHistory: compactDailyHistory(data.dailyHistory)
+            };
+            const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+            lastLocalWriteId = writeId;
+
+            if (activeAccount) {
+                setDoc(getAccountDocRef(activeAccount.normalizedUsername), {
+                    username: activeAccount.username,
+                    normalizedUsername: activeAccount.normalizedUsername,
+                    salt: activeAccount.salt,
+                    passwordHash: activeAccount.passwordHash,
+                    progress: cleanProgress,
+                    updatedAt: Date.now(),
+                    lastWriteId: writeId
+                }, { merge: true }).catch(err => {
+                    console.warn("Erreur de sauvegarde du compte :", err);
+                });
+            } else {
+                setDoc(getPrivateGuestDocRef(), {
+                    progress: cleanProgress,
+                    updatedAt: Date.now()
+                }, { merge: true }).catch(err => {
+                    console.warn("Erreur de sauvegarde invitée :", err);
+                });
             }
         }
 
@@ -3536,6 +4146,10 @@
             // Navigation
             btnHomeLogo: document.getElementById('btn-home-logo'),
             streakCount: document.getElementById('streak-count'),
+            btnOpenAuth: document.getElementById('btn-open-auth'),
+            authBtnDot: document.getElementById('auth-btn-dot'),
+            authBtnIcon: document.getElementById('auth-btn-icon'),
+            authBtnLabel: document.getElementById('auth-btn-label'),
             btnOpenStats: document.getElementById('btn-open-stats'),
             btnToggleTheme: document.getElementById('btn-toggle-theme'),
 
@@ -3545,6 +4159,13 @@
             viewSummary: document.getElementById('view-summary'),
 
             // Accueil
+            syncBanner: document.getElementById('sync-banner'),
+            syncBannerIcon: document.getElementById('sync-banner-icon'),
+            syncBannerTitle: document.getElementById('sync-banner-title'),
+            syncBannerSub: document.getElementById('sync-banner-sub'),
+            syncBannerActions: document.getElementById('sync-banner-actions'),
+            btnBannerLogin: document.getElementById('btn-banner-login'),
+            btnBannerRegister: document.getElementById('btn-banner-register'),
             trackSelector: document.getElementById('track-selector'),
             heroTrackBadge: document.getElementById('hero-track-badge'),
             dailyDateLabel: document.getElementById('daily-date-label'),
@@ -3606,6 +4227,7 @@
 
             // Modal Stats & Toast
             modalStats: document.getElementById('modal-stats'),
+            statsStorageSubtitle: document.getElementById('stats-storage-subtitle'),
             btnCloseStats: document.getElementById('btn-close-stats'),
             btnCloseStatsBottom: document.getElementById('btn-close-stats-bottom'),
             statStreak: document.getElementById('stat-streak'),
@@ -3614,9 +4236,164 @@
             statSeen: document.getElementById('stat-seen'),
             statsCategoriesList: document.getElementById('stats-categories-list'),
             btnResetStats: document.getElementById('btn-reset-stats'),
+
+            // Modal Compte & Auth
+            modalAuth: document.getElementById('modal-auth'),
+            authModalTitle: document.getElementById('auth-modal-title'),
+            authModalSubtitle: document.getElementById('auth-modal-subtitle'),
+            btnCloseAuth: document.getElementById('btn-close-auth'),
+            btnCloseAuthBottom: document.getElementById('btn-close-auth-bottom'),
+            authLoggedOutView: document.getElementById('auth-logged-out-view'),
+            authLoggedInView: document.getElementById('auth-logged-in-view'),
+            tabLogin: document.getElementById('tab-login'),
+            tabRegister: document.getElementById('tab-register'),
+            authFeedback: document.getElementById('auth-feedback'),
+            authForm: document.getElementById('auth-form'),
+            authUsername: document.getElementById('auth-username'),
+            authPassword: document.getElementById('auth-password'),
+            btnTogglePwd: document.getElementById('btn-toggle-pwd'),
+            authConfirmGroup: document.getElementById('auth-confirm-group'),
+            authPasswordConfirm: document.getElementById('auth-password-confirm'),
+            authMergeNote: document.getElementById('auth-merge-note'),
+            btnAuthSubmit: document.getElementById('btn-auth-submit'),
+            btnAuthSubmitText: document.getElementById('btn-auth-submit-text'),
+            profileAvatar: document.getElementById('profile-avatar'),
+            profileUsername: document.getElementById('profile-username'),
+            profileSyncMeta: document.getElementById('profile-sync-meta'),
+            profileStreak: document.getElementById('profile-streak'),
+            profileQuizzes: document.getElementById('profile-quizzes'),
+            btnToggleChangePwd: document.getElementById('btn-toggle-change-pwd'),
+            changePwdForm: document.getElementById('change-pwd-form'),
+            changePwdFeedback: document.getElementById('change-pwd-feedback'),
+            currentPassword: document.getElementById('current-password'),
+            newPassword: document.getElementById('new-password'),
+            btnSaveNewPwd: document.getElementById('btn-save-new-pwd'),
+            btnLogout: document.getElementById('btn-logout'),
+
             toast: document.getElementById('toast'),
             toastContent: document.getElementById('toast-content')
         };
+
+        // =========================================================================
+        // INTERFACE COMPTE (CONNEXION / INSCRIPTION / PROFIL)
+        // =========================================================================
+
+        function updateAuthUI() {
+            const streak = calculateStreak(userData.dailyHistory);
+
+            if (activeAccount) {
+                // Bouton header en état connecté
+                els.btnOpenAuth.className = "px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold";
+                els.authBtnDot.classList.remove('hidden');
+                els.authBtnIcon.classList.add('hidden');
+                els.authBtnLabel.textContent = `@${activeAccount.username}`;
+
+                // Bandeau d'accueil en état synchronisé
+                els.syncBanner.className = "rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/[0.07] border border-emerald-500/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                els.syncBannerIcon.className = "w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/25";
+                els.syncBannerTitle.textContent = `Connecté en tant que @${activeAccount.username}`;
+                els.syncBannerSub.textContent = `Ta win streak (${streak} j) et tes statistiques sont synchronisées sur tous tes appareils.`;
+                els.syncBannerActions.innerHTML = `
+                    <button id="btn-banner-manage" type="button" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-colors">
+                        Mon compte
+                    </button>
+                `;
+                const btnManage = document.getElementById('btn-banner-manage');
+                if (btnManage) btnManage.addEventListener('click', () => openAuthModal('profile'));
+
+                els.statsStorageSubtitle.textContent = `Synchronisé avec le compte @${activeAccount.username}`;
+
+                // Mise à jour du profil dans la modal
+                els.profileAvatar.textContent = activeAccount.username.slice(0, 2).toUpperCase();
+                els.profileUsername.textContent = `@${activeAccount.username}`;
+                els.profileStreak.textContent = `${streak} j`;
+                els.profileQuizzes.textContent = String(userData.totalQuizzes);
+            } else {
+                // Bouton header en état invité
+                els.btnOpenAuth.className = "px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 border border-transparent transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm";
+                els.authBtnDot.classList.add('hidden');
+                els.authBtnIcon.classList.remove('hidden');
+                els.authBtnLabel.textContent = "Connexion";
+
+                // Bandeau d'accueil en état invité
+                els.syncBanner.className = "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm";
+                els.syncBannerIcon.className = "w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-700";
+                els.syncBannerTitle.textContent = "Garde ta win streak sur tous tes appareils";
+                els.syncBannerSub.textContent = "Crée un compte en quelques secondes (pseudo + mot de passe) pour synchroniser ta progression.";
+                els.syncBannerActions.innerHTML = `
+                    <button id="btn-banner-login-dyn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors">
+                        Connexion
+                    </button>
+                    <button id="btn-banner-register-dyn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 text-xs font-bold transition-colors">
+                        Inscription
+                    </button>
+                `;
+                const bLogin = document.getElementById('btn-banner-login-dyn');
+                const bReg = document.getElementById('btn-banner-register-dyn');
+                if (bLogin) bLogin.addEventListener('click', () => openAuthModal('login'));
+                if (bReg) bReg.addEventListener('click', () => openAuthModal('register'));
+
+                els.statsStorageSubtitle.textContent = "Mode invité · Connecte-toi pour synchroniser sur tous tes appareils";
+            }
+        }
+
+        function setAuthFeedback(message, isError = true) {
+            if (!message) {
+                els.authFeedback.classList.add('hidden');
+                return;
+            }
+            els.authFeedback.classList.remove('hidden');
+            els.authFeedback.className = isError
+                ? "rounded-xl px-3.5 py-2.5 text-xs font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300"
+                : "rounded-xl px-3.5 py-2.5 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+            els.authFeedback.textContent = message;
+        }
+
+        function setAuthTab(mode) {
+            authModalMode = mode === 'register' ? 'register' : 'login';
+            const isRegister = authModalMode === 'register';
+            const activeTabClass = "py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all";
+            const inactiveTabClass = "py-2 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+
+            els.tabLogin.className = isRegister ? inactiveTabClass : activeTabClass;
+            els.tabRegister.className = isRegister ? activeTabClass : inactiveTabClass;
+            els.authConfirmGroup.classList.toggle('hidden', !isRegister);
+            els.authPasswordConfirm.required = isRegister;
+
+            const hasGuestProgress = userData.totalQuizzes > 0 || Object.keys(userData.dailyHistory || {}).length > 0;
+            els.authMergeNote.classList.toggle('hidden', !(isRegister && hasGuestProgress));
+            els.btnAuthSubmitText.textContent = isRegister ? "Créer mon compte" : "Se connecter";
+            setAuthFeedback(null);
+        }
+
+        function openAuthModal(preferredMode = 'login') {
+            setAuthFeedback(null);
+            els.changePwdFeedback.classList.add('hidden');
+            els.changePwdForm.classList.add('hidden');
+            els.changePwdForm.reset();
+
+            if (activeAccount) {
+                els.authModalTitle.textContent = "Mon compte";
+                els.authModalSubtitle.textContent = "Synchronisation active sur tous tes appareils";
+                els.authLoggedOutView.classList.add('hidden');
+                els.authLoggedInView.classList.remove('hidden');
+                updateAuthUI();
+            } else {
+                els.authModalTitle.textContent = "Compte & Synchronisation";
+                els.authModalSubtitle.textContent = "Conserve ta win streak et tes stats sur tous tes appareils";
+                els.authLoggedOutView.classList.remove('hidden');
+                els.authLoggedInView.classList.add('hidden');
+                els.authForm.reset();
+                els.authPassword.type = 'password';
+                setAuthTab(preferredMode === 'register' ? 'register' : 'login');
+                setTimeout(() => els.authUsername.focus(), 50);
+            }
+            els.modalAuth.classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            els.modalAuth.classList.add('hidden');
+        }
 
         // =========================================================================
         // UTILITAIRES D'INTERFACE
@@ -4123,6 +4900,7 @@
 
             // Met à jour le compteur de streak dans le header
             els.streakCount.textContent = calculateStreak(userData.dailyHistory);
+            updateAuthUI();
 
             renderSummary(quizState.records, quizState.modeLabel);
             showView('summary');
@@ -4419,7 +5197,11 @@
 
         // Raccourcis clavier pendant le quiz (A-D ou 1-4, puis Entrée)
         document.addEventListener('keydown', (e) => {
-            if (els.viewQuiz.classList.contains('hidden') || !els.modalStats.classList.contains('hidden')) return;
+            if (
+                els.viewQuiz.classList.contains('hidden') ||
+                !els.modalStats.classList.contains('hidden') ||
+                !els.modalAuth.classList.contains('hidden')
+            ) return;
             const key = e.key.toLowerCase();
             const map = { 'a': 0, 'b': 1, 'c': 2, 'd': 3, '1': 0, '2': 1, '3': 2, '4': 3 };
 
@@ -4470,6 +5252,85 @@
             if (e.target === els.modalStats) closeStatsModal();
         });
 
+        // Modal Compte & Auth
+        els.btnOpenAuth.addEventListener('click', () => openAuthModal(activeAccount ? 'profile' : 'login'));
+        els.btnBannerLogin.addEventListener('click', () => openAuthModal('login'));
+        els.btnBannerRegister.addEventListener('click', () => openAuthModal('register'));
+        els.btnCloseAuth.addEventListener('click', closeAuthModal);
+        els.btnCloseAuthBottom.addEventListener('click', closeAuthModal);
+        els.modalAuth.addEventListener('click', (e) => {
+            if (e.target === els.modalAuth) closeAuthModal();
+        });
+        els.tabLogin.addEventListener('click', () => setAuthTab('login'));
+        els.tabRegister.addEventListener('click', () => setAuthTab('register'));
+
+        els.btnTogglePwd.addEventListener('click', () => {
+            const nextType = els.authPassword.type === 'password' ? 'text' : 'password';
+            els.authPassword.type = nextType;
+            els.authPasswordConfirm.type = nextType;
+        });
+
+        els.authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setAuthFeedback(null);
+            const username = els.authUsername.value.trim();
+            const password = els.authPassword.value;
+
+            if (authModalMode === 'register' && password !== els.authPasswordConfirm.value) {
+                setAuthFeedback("Les deux mots de passe ne correspondent pas.", true);
+                return;
+            }
+
+            els.btnAuthSubmit.disabled = true;
+            els.btnAuthSubmitText.textContent = authModalMode === 'register' ? "Création du compte..." : "Connexion en cours...";
+
+            try {
+                if (authModalMode === 'register') {
+                    await registerAccount(username, password);
+                    showToast(`Compte @${activeAccount.username} créé et synchronisé !`);
+                } else {
+                    await loginAccount(username, password);
+                    showToast(`Bon retour @${activeAccount.username} !`);
+                }
+                applyTheme();
+                renderHome();
+                updateAuthUI();
+                closeAuthModal();
+            } catch (err) {
+                setAuthFeedback(err && err.message ? err.message : "Une erreur est survenue.", true);
+            } finally {
+                els.btnAuthSubmit.disabled = false;
+                els.btnAuthSubmitText.textContent = authModalMode === 'register' ? "Créer mon compte" : "Se connecter";
+            }
+        });
+
+        els.btnToggleChangePwd.addEventListener('click', () => {
+            els.changePwdForm.classList.toggle('hidden');
+            els.changePwdFeedback.classList.add('hidden');
+        });
+
+        els.changePwdForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            els.changePwdFeedback.classList.add('hidden');
+            els.btnSaveNewPwd.disabled = true;
+            try {
+                await changeAccountPassword(els.currentPassword.value, els.newPassword.value);
+                els.changePwdForm.reset();
+                els.changePwdFeedback.className = "rounded-xl px-3 py-2 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+                els.changePwdFeedback.textContent = "Mot de passe mis à jour avec succès.";
+                els.changePwdFeedback.classList.remove('hidden');
+                showToast("Mot de passe modifié !");
+            } catch (err) {
+                els.changePwdFeedback.className = "rounded-xl px-3 py-2 text-xs font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300";
+                els.changePwdFeedback.textContent = err && err.message ? err.message : "Impossible de modifier le mot de passe.";
+                els.changePwdFeedback.classList.remove('hidden');
+            } finally {
+                els.btnSaveNewPwd.disabled = false;
+            }
+        });
+
+        els.btnLogout.addEventListener('click', logoutAccount);
+
         // Réinitialisation en deux clics (sans confirm())
         els.btnResetStats.addEventListener('click', () => {
             if (!resetConfirmArmed) {
@@ -4482,12 +5343,12 @@
                 }, 4000);
             } else {
                 const preservedTheme = userData.theme;
-                try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-                userData = loadUserData();
+                userData = getDefaultUserData();
                 userData.theme = preservedTheme;
                 saveUserData(userData);
                 closeStatsModal();
                 renderHome();
+                updateAuthUI();
                 showToast("Progression réinitialisée.");
             }
         });
@@ -4496,12 +5357,20 @@
         // INITIALISATION AU CHARGEMENT
         // =========================================================================
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function initApp() {
             applyTheme();
             renderHome();
+            updateAuthUI();
             updateCountdown();
             setInterval(updateCountdown, 1000);
-        });
+            initCloudAuth();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
