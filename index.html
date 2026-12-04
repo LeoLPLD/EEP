@@ -64,7 +64,7 @@
             }
         }
         .animate-fade-slide {
-            animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes pulseSoft {
             0%, 100% { transform: scale(1); }
@@ -74,27 +74,31 @@
             animation: pulseSoft 0.35s ease-in-out;
         }
     </style>
-    <!-- Configuration Firebase pour la synchronisation multi-appareils sur GitHub Pages -->
+    <!-- Configuration Firebase pour la synchronisation multi-appareils -->
     <script>
-        window.__app_id = "eenglishprep";
-        window.__firebase_config = JSON.stringify({
-            apiKey: "AIzaSyCEViTtaQG51PH_41h_zp377b0YVlMRZ9U",
-            authDomain: "eenglishprep.firebaseapp.com",
-            projectId: "eenglishprep",
-            storageBucket: "eenglishprep.firebasestorage.app",
-            messagingSenderId: "441721352474",
-            appId: "1:441721352474:web:fe2478ad9328449728bca3",
-            measurementId: "G-0PWMF5YP0W"
-        });
+        if (typeof window.__app_id === 'undefined') {
+            window.__app_id = "eenglishprep";
+        }
+        if (typeof window.__firebase_config === 'undefined') {
+            window.__firebase_config = JSON.stringify({
+                apiKey: "AIzaSyCEViTtaQG51PH_41h_zp377b0YVlMRZ9U",
+                authDomain: "eenglishprep.firebaseapp.com",
+                projectId: "eenglishprep",
+                storageBucket: "eenglishprep.firebasestorage.app",
+                messagingSenderId: "441721352474",
+                appId: "1:441721352474:web:fe2478ad9328449728bca3",
+                measurementId: "G-0PWMF5YP0W"
+            });
+        }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-slate-500 selection:text-white">
 
     <!-- ==================== BARRE DE NAVIGATION ==================== -->
     <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <!-- Logo & Titre -->
-            <button id="btn-home-logo" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <button id="btn-home-logo" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 dark:from-slate-200 dark:to-slate-400 flex items-center justify-center text-white dark:text-slate-950 font-extrabold text-sm shadow-md shadow-black/25 group-hover:scale-105 transition-transform border border-white/10">
                     EN
                 </div>
@@ -118,7 +122,7 @@
                 </div>
 
                 <!-- Bouton Compte / Connexion -->
-                <button id="btn-open-auth" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 border border-transparent transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm" aria-label="Compte et synchronisation">
+                <button id="btn-open-auth" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 border border-transparent transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm" aria-label="Compte et synchronisation">
                     <span id="auth-btn-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                     <svg id="auth-btn-icon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
@@ -127,7 +131,7 @@
                 </button>
 
                 <!-- Bouton Statistiques -->
-                <button id="btn-open-stats" class="p-2 sm:px-3 sm:py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all flex items-center gap-1.5 text-sm font-medium" aria-label="Voir mes statistiques">
+                <button id="btn-open-stats" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all flex items-center gap-1.5 text-sm font-medium" aria-label="Voir mes statistiques">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
                     </svg>
@@ -135,12 +139,10 @@
                 </button>
 
                 <!-- Bouton Mode Sombre / Clair -->
-                <button id="btn-toggle-theme" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Changer le thème">
-                    <!-- Icône Lune -->
+                <button id="btn-toggle-theme" type="button" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Changer le thème">
                     <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
                     </svg>
-                    <!-- Icône Soleil -->
                     <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
                     </svg>
@@ -167,7 +169,7 @@
                             Garde ta win streak sur tous tes appareils
                         </div>
                         <div id="sync-banner-sub" class="text-xs text-slate-500 dark:text-slate-400">
-                            Crée un compte en quelques secondes (pseudo + mot de passe) pour synchroniser ta progression.
+                            Crée un compte en quelques secondes (pseudo + mot de passe) pour synchroniser ta progression automatiquement.
                         </div>
                     </div>
                 </div>
@@ -181,7 +183,7 @@
                 </div>
             </div>
 
-            <!-- Sélecteur de programme (Complet / 100% TOEIC / Scientifique B2-C1) -->
+            <!-- Sélecteur de programme -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 shadow-sm">
                 <div class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -202,7 +204,6 @@
 
             <!-- Carte Héro du Défi Quotidien -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1f2227] via-[#181a1e] to-[#121417] text-slate-100 p-6 sm:p-8 shadow-2xl shadow-black/30 border border-slate-700/70">
-                <!-- Halo décoratif gris argenté subtil -->
                 <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/[0.04] blur-3xl"></div>
                 <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-slate-400/[0.06] blur-3xl"></div>
 
@@ -243,20 +244,20 @@
 
                 <!-- Actions principales -->
                 <div class="relative z-10 mt-7 flex flex-wrap items-center gap-3">
-                    <button id="btn-start-daily" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-white active:scale-[0.99] text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-black/25 transition-all flex items-center justify-center gap-2">
+                    <button id="btn-start-daily" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-white active:scale-[0.99] text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-black/25 transition-all flex items-center justify-center gap-2">
                         <span id="btn-start-daily-text">Lancer le quiz du jour (10 questions)</span>
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                         </svg>
                     </button>
 
-                    <button id="btn-review-today" class="hidden w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                    <button id="btn-review-today" type="button" class="hidden w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
                         Voir mon corrigé du jour
                     </button>
                 </div>
             </div>
 
-            <!-- Section Examens Blancs (Conditions réelles : ENSEIRB-MATMECA & TOEIC Part 5) -->
+            <!-- Section Examens Blancs -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Examen Blanc ENSEIRB-MATMECA -->
                 <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex flex-col justify-between gap-5">
@@ -274,7 +275,7 @@
                             Conditions réelles du test d'admission : 8 axes B2/C1 (temps, conditionnels, connecteurs, prépositions, passif, inversions, faux amis scientifiques), chrono global 20 min et note estimée sur 20.
                         </p>
                     </div>
-                    <button id="btn-start-enseirb-exam" class="w-full px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 font-bold text-sm transition-colors">
+                    <button id="btn-start-enseirb-exam" type="button" class="w-full px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 font-bold text-sm transition-colors">
                         Lancer l'examen blanc ENSEIRB
                     </button>
                 </div>
@@ -295,7 +296,7 @@
                             Format officiel <em>Incomplete Sentences</em> : familles de mots, pronoms, business, RH, finance et grammaire pro avec chrono de 15 min et estimation du score TOEIC (/495 et /990).
                         </p>
                     </div>
-                    <button id="btn-start-toeic-exam" class="w-full px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 font-bold text-sm transition-colors">
+                    <button id="btn-start-toeic-exam" type="button" class="w-full px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 font-bold text-sm transition-colors">
                         Lancer la simulation TOEIC
                     </button>
                 </div>
@@ -323,7 +324,7 @@
                             Tire en priorité des questions jamais vues parmi les <span id="bank-size-label" class="font-semibold text-slate-900 dark:text-slate-100">5 000</span> questions du programme sélectionné.
                         </p>
                     </div>
-                    <button id="btn-start-random" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-colors">
+                    <button id="btn-start-random" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-colors">
                         Générer une série inédite (10 questions)
                     </button>
                 </div>
@@ -343,20 +344,19 @@
                         </div>
                         <h2 class="text-lg font-bold text-slate-900 dark:text-white">Entraînement par thème</h2>
                         <select id="category-select" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                            <!-- Rempli dynamiquement en JS -->
                         </select>
                     </div>
-                    <button id="btn-start-category" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-colors">
+                    <button id="btn-start-category" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-colors">
                         S'entraîner sur ce thème
                     </button>
                 </div>
             </div>
 
-            <!-- Paramètres d'entraînement (Traduction + Chrono TOEIC 30s) -->
+            <!-- Paramètres d'entraînement -->
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
                 <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
                             </svg>
@@ -368,14 +368,14 @@
                     </div>
                     <label class="inline-flex items-center gap-2.5 cursor-pointer select-none shrink-0">
                         <input type="checkbox" id="toggle-auto-translation" class="sr-only peer">
-                        <div class="relative w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-500 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+                        <div class="relative w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-500 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-500"></div>
                         <span id="label-auto-translation" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Après réponse</span>
                     </label>
                 </div>
 
                 <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -387,33 +387,30 @@
                     </div>
                     <label class="inline-flex items-center gap-2.5 cursor-pointer select-none shrink-0">
                         <input type="checkbox" id="toggle-toeic-timer" class="sr-only peer">
-                        <div class="relative w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-500 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+                        <div class="relative w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-brand-500 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-500"></div>
                         <span id="label-toeic-timer" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Désactivé</span>
                     </label>
                 </div>
             </div>
 
-            <!-- Aperçu des 7 derniers jours (Calendrier Streak) -->
+            <!-- Aperçu des 7 derniers jours -->
             <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Régularité sur les 7 derniers jours
                     </h3>
-                    <span id="week-summary-text" class="text-xs font-semibold text-brand-600 dark:text-brand-400">
+                    <span id="week-summary-text" class="text-xs font-semibold text-slate-600 dark:text-slate-300">
                         0 / 7 jours complétés
                     </span>
                 </div>
-                <div id="week-grid" class="grid grid-cols-7 gap-2">
-                    <!-- Rempli dynamiquement -->
-                </div>
+                <div id="week-grid" class="grid grid-cols-7 gap-2"></div>
             </div>
         </section>
 
         <!-- VUE 2 : INTERFACE DU QUIZ INTERACTIF -->
         <section id="view-quiz" class="hidden space-y-5 animate-fade-slide">
-            <!-- Barre supérieure du quiz -->
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <button id="btn-quit-quiz" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors py-1.5 px-2.5 -ml-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+                <button id="btn-quit-quiz" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors py-1.5 px-2.5 -ml-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                     </svg>
@@ -424,7 +421,7 @@
                     <span id="quiz-timer-badge" class="hidden text-xs font-mono font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
                         ⏱ 00:30
                     </span>
-                    <span id="quiz-mode-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-500/20">
+                    <span id="quiz-mode-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                         Défi du jour
                     </span>
                     <span id="quiz-live-score" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/20">
@@ -437,7 +434,7 @@
             <div class="space-y-2">
                 <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
                     <span id="quiz-progress-text">Question 1 sur 10</span>
-                    <span id="quiz-category-badge" class="text-brand-600 dark:text-brand-400 font-bold">Temps du passé</span>
+                    <span id="quiz-category-badge" class="text-slate-700 dark:text-slate-200 font-bold">Temps du passé</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                     <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-slate-600 to-slate-400 dark:from-slate-400 dark:to-slate-200 rounded-full transition-all duration-500 ease-out" style="width: 10%"></div>
@@ -446,15 +443,13 @@
 
             <!-- Carte Question -->
             <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none p-5 sm:p-8 space-y-6">
-                <!-- Énoncé anglais -->
                 <div class="space-y-3">
                     <p id="question-text" class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug">
                         Chargement de la question...
                     </p>
 
-                    <!-- Bouton & Bloc Traduction Française -->
                     <div class="pt-1">
-                        <button id="btn-toggle-translation" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors focus:outline-none">
+                        <button id="btn-toggle-translation" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors focus:outline-none">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
                             </svg>
@@ -469,21 +464,15 @@
                 </div>
 
                 <!-- Liste des 4 choix -->
-                <div id="options-container" class="grid grid-cols-1 gap-3">
-                    <!-- Boutons A, B, C, D générés dynamiquement -->
-                </div>
+                <div id="options-container" class="grid grid-cols-1 gap-3"></div>
 
-                <!-- Panneau d'explication (apparaît après réponse) -->
+                <!-- Panneau d'explication -->
                 <div id="explanation-panel" class="hidden rounded-2xl p-4 sm:p-5 border animate-fade-slide space-y-2.5">
-                    <div class="flex items-center gap-2 font-bold text-sm sm:text-base" id="explanation-header">
-                        <!-- Icône + Statut Correct / Incorrect -->
-                    </div>
-                    <p id="explanation-text" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                        <!-- Explication grammaticale -->
-                    </p>
+                    <div class="flex items-center gap-2 font-bold text-sm sm:text-base" id="explanation-header"></div>
+                    <p id="explanation-text" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200"></p>
                 </div>
 
-                <!-- Pied de carte : raccourcis clavier & bouton Suivant -->
+                <!-- Pied de carte -->
                 <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800">
                     <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
                         <span>Raccourcis :</span>
@@ -493,7 +482,7 @@
                         <span>suivant</span>
                     </div>
 
-                    <button id="btn-next-question" disabled class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-600 text-white dark:text-slate-950 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+                    <button id="btn-next-question" type="button" disabled class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-600 text-white dark:text-slate-950 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
                         <span id="btn-next-text">Question suivante</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -505,9 +494,8 @@
 
         <!-- VUE 3 : BILAN ET CORRIGÉ FINAL -->
         <section id="view-summary" class="hidden space-y-6 animate-fade-slide">
-            <!-- Carte Score -->
             <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg text-center space-y-5">
-                <div id="summary-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300">
+                <div id="summary-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                     Résultat du quiz
                 </div>
 
@@ -518,7 +506,7 @@
                     <div id="summary-toeic-pill" class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
                         Estimation TOEIC Reading : -- / 495 · Équiv. -- / 990
                     </div>
-                    <p id="summary-level-msg" class="mt-3 text-base sm:text-lg font-semibold text-brand-600 dark:text-brand-400">
+                    <p id="summary-level-msg" class="mt-3 text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-200">
                         Excellent niveau B2/C1 !
                     </p>
                     <p id="summary-sub-msg" class="mt-1 text-sm text-slate-600 dark:text-slate-400 max-w-lg">
@@ -526,18 +514,17 @@
                     </p>
                 </div>
 
-                <!-- Boutons d'action après bilan -->
                 <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <button id="btn-summary-home" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 font-bold text-sm transition-colors">
+                    <button id="btn-summary-home" type="button" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 font-bold text-sm transition-colors">
                         Retour à l'accueil
                     </button>
-                    <button id="btn-summary-retry-mistakes" class="hidden px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm transition-colors">
+                    <button id="btn-summary-retry-mistakes" type="button" class="hidden px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm transition-colors">
                         Refaire mes erreurs
                     </button>
-                    <button id="btn-summary-random" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-colors">
+                    <button id="btn-summary-random" type="button" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-colors">
                         Nouvelle série aléatoire
                     </button>
-                    <button id="btn-copy-result" class="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm transition-colors flex items-center gap-1.5">
+                    <button id="btn-copy-result" type="button" class="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm transition-colors flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z" />
                         </svg>
@@ -546,26 +533,22 @@
                 </div>
             </div>
 
-            <!-- Filtres du corrigé détaillé -->
             <div class="space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-lg font-bold text-slate-900 dark:text-white">
                         Corrigé détaillé et règles clés
                     </h2>
                     <div class="flex items-center gap-1.5 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
-                        <button id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all">
+                        <button id="filter-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all">
                             Toutes
                         </button>
-                        <button id="filter-mistakes" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        <button id="filter-mistakes" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
                             Erreurs uniquement
                         </button>
                     </div>
                 </div>
 
-                <!-- Liste des cartes de révision -->
-                <div id="summary-review-list" class="space-y-3">
-                    <!-- Rempli dynamiquement -->
-                </div>
+                <div id="summary-review-list" class="space-y-3"></div>
             </div>
         </section>
     </main>
@@ -578,14 +561,13 @@
                     <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Tes statistiques</h2>
                     <p id="stats-storage-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Mode invité · Connecte-toi pour synchroniser sur tous tes appareils</p>
                 </div>
-                <button id="btn-close-stats" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fermer">
+                <button id="btn-close-stats" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fermer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Chiffres clés -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 text-center">
                     <div id="stat-streak" class="text-2xl font-extrabold text-amber-500">0</div>
@@ -605,34 +587,29 @@
                 </div>
             </div>
 
-            <!-- Réussite par catégorie -->
             <div class="space-y-3">
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Maîtrise par catégorie grammaticale</h3>
-                <div id="stats-categories-list" class="space-y-2.5">
-                    <!-- Rempli dynamiquement -->
-                </div>
+                <div id="stats-categories-list" class="space-y-2.5"></div>
             </div>
 
-            <!-- Bouton réinitialisation sécurisée (double-clic sans confirm()) -->
             <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                <button id="btn-reset-stats" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">
+                <button id="btn-reset-stats" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">
                     Réinitialiser ma progression
                 </button>
-                <button id="btn-close-stats-bottom" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
+                <button id="btn-close-stats-bottom" type="button" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
                     Fermer
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL COMPTE (CONNEXION / INSCRIPTION / PROFIL) ==================== -->
+    <!-- ==================== MODAL COMPTE ==================== -->
     <div id="modal-auth" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
         <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5 animate-fade-slide">
-            <!-- En-tête modal -->
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div>
                     <h2 id="auth-modal-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Compte & Synchronisation</h2>
-                    <p id="auth-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Conserve ta win streak et tes stats sur tous tes appareils</p>
+                    <p id="auth-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Conserve ta win streak et tes stats automatiquement</p>
                 </div>
                 <button id="btn-close-auth" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Fermer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -641,13 +618,13 @@
                 </button>
             </div>
 
-            <!-- Indicateur d'état du serveur de synchronisation -->
+            <!-- État du service cloud -->
             <div id="auth-cloud-status" class="rounded-xl px-3.5 py-2 text-[11px] font-semibold flex items-center gap-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">
                 <span id="auth-cloud-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
                 <span id="auth-cloud-text">Vérification de la synchronisation...</span>
             </div>
 
-            <!-- Vue Déconnecté : Onglets Connexion / Inscription -->
+            <!-- Vue Déconnecté -->
             <div id="auth-logged-out-view" class="space-y-4">
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
                     <button id="tab-login" type="button" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all">
@@ -658,7 +635,6 @@
                     </button>
                 </div>
 
-                <!-- Message d'erreur ou d'info inline -->
                 <div id="auth-feedback" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold border"></div>
 
                 <form id="auth-form" class="space-y-3.5" autocomplete="off">
@@ -705,7 +681,7 @@
                 </form>
             </div>
 
-            <!-- Vue Connecté : Profil & Synchronisation -->
+            <!-- Vue Connecté -->
             <div id="auth-logged-in-view" class="hidden space-y-4">
                 <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 p-4 flex items-center gap-3.5">
                     <div id="profile-avatar" class="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 flex items-center justify-center font-extrabold text-base shrink-0">
@@ -736,7 +712,6 @@
                     </div>
                 </div>
 
-                <!-- Changement de mot de passe (repliable) -->
                 <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-3">
                     <button id="btn-toggle-change-pwd" type="button" class="w-full flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                         <span>Modifier mon mot de passe</span>
@@ -777,57 +752,2337 @@
 
     <!-- ==================== PIED DE PAGE ==================== -->
     <footer class="mt-auto py-6 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
-        <p>Entraînement quotidien d'anglais B2/C1 — Préparation TOEIC & Examens d'Anglais</p>
+        <p>Entraînement quotidien d'anglais B2/C1 — Préparation TOEIC &amp; ENSEIRB-MATMECA</p>
     </footer>
 
-    <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+    <!-- ==================== LOGIQUE JAVASCRIPT COMPLÈTE ==================== -->
     <script type="module">
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { initializeFirestore, getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Initialisation sécurisée des références Firebase pour éviter tout ReferenceError
-        if (typeof window.fbAuth === 'undefined') window.fbAuth = null;
-        if (typeof window.fbDb === 'undefined') window.fbDb = null;
-        if (typeof window.db === 'undefined') window.db = null;
+        // =========================================================================
+        // 1. GÉNÉRATEUR DE BANQUE DE 5 000 QUESTIONS UNIQUES (2 500 ENSEIRB + 2 500 TOEIC)
+        // =========================================================================
+
+        /** Générateur pseudo-aléatoire déterministe (Mulberry32) */
+        function mulberry32(seed) {
+            let a = seed >>> 0;
+            return function () {
+                a |= 0;
+                a = (a + 0x6D2B79F5) | 0;
+                let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        /** Hachage simple d'une chaîne vers un entier 32 bits */
+        function hashString(str) {
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        /** Mélange déterministe (Fisher-Yates) */
+        function seededShuffle(arr, seed) {
+            const copy = arr.slice();
+            const rand = mulberry32(seed);
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rand() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
         /**
-         * SOCLE DE 70 QUESTIONS AUTHENTIQUES NIVEAU B2/C1 (TYPE TOEIC & CONCOURS ÉCOLES D'INGÉNIEURS)
-// ... existing code ... -->
-        /** Retourne un message clair en français si le service cloud renvoie une erreur */
+         * Construit exactement 2 500 questions uniques ENSEIRB-MATMECA (B2/C1)
+         * réparties sur 8 axes grammaticaux et lexicaux.
+         */
+        function buildTechQuestions() {
+            const seenText = new Set();
+            const out = [];
+            const addQ = (category, question, translation, options, correct, explanation) => {
+                if (seenText.has(question)) return;
+                seenText.add(question);
+                out.push({
+                    id: `T${out.length + 1}`,
+                    track: 'tech',
+                    category,
+                    question,
+                    translation,
+                    options,
+                    correct,
+                    explanation
+                });
+            };
+
+            // Questions phares rédigées à la main (B2/C1 concours d'ingénieurs)
+            const flagshipTech = [
+                ["Temps & Aspects", "By the time the engineers arrived at the server room, the cooling system ______ completely.", "Au moment où les ingénieurs sont arrivés dans la salle des serveurs, le système de refroidissement était complètement tombé en panne.", ["failed", "has failed", "had failed", "was failing"], 2, "'By the time' suivi du prétérit ('arrived') indique une action antérieure dans le passé, ce qui impose le Past Perfect ('had failed')."],
+                ["Temps & Aspects", "The research team ______ the new cryptographic protocol since early January.", "L'équipe de recherche teste le nouveau protocole cryptographique depuis début janvier.", ["tests", "tested", "has been testing", "had tested"], 2, "'Since' suivi d'un point de départ dans le passé pour une action toujours en cours impose le Present Perfect Continuous ('has been testing')."],
+                ["Conditionnels & Hypothèses", "If the sensor had been calibrated properly, the system ______ an accurate reading.", "Si le capteur avait été correctement calibré, le système aurait fourni une mesure précise.", ["would give", "will have given", "would have given", "gave"], 2, "3e conditionnel (hypothèse irréelle passée) : If + Past Perfect, would have + participe passé."],
+                ["Conditionnels & Hypothèses", "If the alloy ______ lighter, the aircraft would consume significantly less fuel.", "Si l'alliage était plus léger, l'avion consommerait nettement moins de carburant.", ["is", "will be", "were", "has been"], 2, "2e conditionnel (irréel du présent) : en anglais formel/académique, 'to be' prend la forme 'were' à toutes les personnes après 'if'."],
+                ["Connecteurs logiques", "______ the tight deadline, the developers managed to deploy the patch without critical bugs.", "Malgré le délai serré, les développeurs ont réussi à déployer le correctif sans bug critique.", ["Although", "Despite", "Even though", "However"], 1, "'Despite' est une préposition suivie directement d'un groupe nominal. 'Although' et 'Even though' exigent un sujet et un verbe conjugué."],
+                ["Connecteurs logiques", "The prototype will not pass certification ______ the voltage regulator is replaced.", "Le prototype ne passera pas la certification à moins que le régulateur de tension ne soit remplacé.", ["unless", "provided that", "despite", "whereas"], 0, "'Unless' signifie 'à moins que' (if ... not) et s'emploie toujours avec un verbe affirmatif."],
+                ["Prépositions", "The accuracy of the simulation largely depends ______ the quality of the input data.", "La précision de la simulation dépend largement de la qualité des données d'entrée.", ["of", "from", "on", "to"], 2, "Le verbe 'depend' se construit toujours avec 'on' ou 'upon' (jamais 'of', qui est un calque du français)."],
+                ["Prépositions", "The consortium succeeded ______ developing a biodegradable composite material.", "Le consortium a réussi à développer un matériau composite biodégradable.", ["to", "at", "in", "on"], 2, "'Succeed' est toujours suivi de la préposition 'in' + nom ou gérondif (-ing)."],
+                ["Gérondif vs Infinitif", "We look forward to ______ your feedback on the new network architecture.", "Nous avons hâte de recevoir vos retours sur la nouvelle architecture réseau.", ["receive", "receiving", "received", "have received"], 1, "Dans 'look forward to', 'to' est une préposition : le verbe suivant se met donc au gérondif (-ing)."],
+                ["Gérondif vs Infinitif", "The project supervisor suggested ______ the frequency tests under extreme humidity.", "Le superviseur du projet a suggéré de répéter les tests de fréquence sous une humidité extrême.", ["to repeat", "repeating", "repeat", "repeated"], 1, "'Suggest' ne se construit jamais avec 'to + infinitif'. On utilise directement le gérondif (-ing)."],
+                ["Voix passive & Modaux", "The signal output is completely flat; a cable ______ during transport.", "Le signal de sortie est complètement plat ; un câble a dû se débrancher pendant le transport.", ["must disconnect", "must have disconnected", "should disconnect", "had to disconnect"], 1, "Pour une déduction quasi certaine portant sur le passé, on emploie 'must have + participe passé'."],
+                ["Voix passive & Modaux", "All laboratory equipment must ______ before leaving the facility.", "Tout l'équipement de laboratoire doit être éteint avant de quitter les locaux.", ["shut down", "be shutting down", "be shut down", "have shut down"], 2, "Voix passive après un modal ('must') : be + participe passé ('shut' est invariable : shut / shut / shut)."],
+                ["Accords & Pronoms", "The experimental evidence gathered so far ______ a strong correlation between heat and resistance.", "Les preuves expérimentales recueillies jusqu'ici confirment une forte corrélation entre la chaleur et la résistance.", ["confirm", "confirms", "are confirming", "have confirmed"], 1, "'Evidence' est un indénombrable en anglais : toujours singulier, donc verbe au singulier ('confirms')."],
+                ["Accords & Pronoms", "Dr. Vance is the lead researcher ______ algorithm reduced latency by 40%.", "Le Dr Vance est la chercheuse principale dont l'algorithme a réduit la latence de 40 %.", ["who", "which", "whom", "whose"], 3, "'Whose' exprime la possession ('dont l'algorithme') et précède directement le nom possédé sans article."],
+                ["Faux amis & Syntaxe C1", "Not only ______ the processing speed, but it also cuts energy consumption in half.", "Non seulement la nouvelle puce double la vitesse de traitement, mais elle réduit aussi la consommation d'énergie de moitié.", ["the new chip doubles", "does the new chip double", "doubles the new chip", "has the new chip double"], 1, "Un adverbe restrictif en tête de phrase ('Not only') impose l'inversion sujet-auxiliaire ('does + sujet + base verbale')."],
+                ["Faux amis & Syntaxe C1", "After three hours of debugging, the team ______ located the memory leak in the kernel.", "Après trois heures de débogage, l'équipe a finalement localisé la fuite de mémoire dans le noyau.", ["eventually", "actually", "currently", "possibly"], 0, "'Eventually' signifie 'finalement / à terme', contrairement au faux ami français 'éventuellement' (possibly)."]
+            ];
+            flagshipTech.forEach(q => addQ(...q));
+
+            // Vocabulaire scientifique / ingénierie pour générer 2 500 phrases naturelles et uniques
+            const techSubjects = [
+                ["the robotics lab", "le laboratoire de robotique", "s"],
+                ["the aerospace division", "la division aérospatiale", "s"],
+                ["the embedded systems team", "l'équipe systèmes embarqués", "s"],
+                ["the cybersecurity unit", "l'unité de cybersécurité", "s"],
+                ["the signal processing group", "le groupe traitement du signal", "s"],
+                ["the materials institute", "l'institut des matériaux", "s"],
+                ["the telemetry department", "le département télémétrie", "s"],
+                ["the photonics cluster", "le pôle photonique", "s"],
+                ["the cloud infrastructure team", "l'équipe infrastructure cloud", "s"],
+                ["the autonomous vehicle unit", "l'unité véhicules autonomes", "s"],
+                ["the quantum computing lab", "le laboratoire d'informatique quantique", "s"],
+                ["the power electronics team", "l'équipe électronique de puissance", "s"]
+            ];
+
+            const techObjects = [
+                ["the thermal prototype", "le prototype thermique"],
+                ["the neural network model", "le modèle de réseau neuronal"],
+                ["the satellite transceiver", "l'émetteur-récepteur satellite"],
+                ["the firmware update", "la mise à jour du firmware"],
+                ["the optical sensor array", "le réseau de capteurs optiques"],
+                ["the battery management unit", "l'unité de gestion de batterie"],
+                ["the cryptographic kernel", "le noyau cryptographique"],
+                ["the aerodynamic simulation", "la simulation aérodynamique"],
+                ["the distributed database", "la base de données distribuée"],
+                ["the micro-turbine controller", "le contrôleur de micro-turbine"],
+                ["the acoustic filter", "le filtre acoustique"],
+                ["the radar calibration module", "le module de calibration radar"]
+            ];
+
+            const techEvents = [
+                ["yesterday afternoon", "hier après-midi"],
+                ["last Tuesday", "mardi dernier"],
+                ["two weeks ago", "il y a deux semaines"],
+                ["in October 2024", "en octobre 2024"],
+                ["before the audit", "avant l'audit"],
+                ["during the last trial", "lors du dernier essai"]
+            ];
+
+            const techDurations = [
+                ["since 2022", "depuis 2022"],
+                ["for over eighteen months", "depuis plus de dix-huit mois"],
+                ["since the start of the semester", "depuis le début du semestre"],
+                ["for nearly three years", "depuis près de trois ans"]
+            ];
+
+            const techConditions = [
+                ["the cooling loop fails", "la boucle de refroidissement échoue"],
+                ["the bandwidth drops", "la bande passante chute"],
+                ["the input voltage fluctuates", "la tension d'entrée fluctue"],
+                ["the calibration drifts", "la calibration dérive"],
+                ["the compiler flags an error", "le compilateur signale une erreur"],
+                ["the backup server disconnects", "le serveur de secours se déconnecte"]
+            ];
+
+            // --- Axe 1 : Temps & Aspects (objectif ~315) ---
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects) {
+                    for (const [eEn, eFr] of techEvents.slice(0, 2)) {
+                        addQ(
+                            "Temps & Aspects",
+                            `${sEn[0].toUpperCase() + sEn.slice(1)} ______ ${oEn} ${eEn}.`,
+                            `${sFr[0].toUpperCase() + sFr.slice(1)} a validé ${oFr} ${eFr}.`,
+                            ["validated", "has validated", "validates", "will have validated"],
+                            0,
+                            `La présence d'un repère temporel passé et révolu (« ${eEn} ») impose le Past Simple (« validated »), jamais le Present Perfect.`
+                        );
+                    }
+                    addQ(
+                        "Temps & Aspects",
+                        `By the time the director reviewed the logs, ${sEn} ______ ${oEn}.`,
+                        `Au moment où le directeur a consulté les journaux, ${sFr} avait déjà déployé ${oFr}.`,
+                        ["had already deployed", "has already deployed", "already deploys", "was deploying"],
+                        0,
+                        "Pour une action achevée avant un autre point du passé (« reviewed »), on utilise le Past Perfect (« had + participe passé »)."
+                    );
+                }
+            }
+            for (const [sEn, sFr] of techSubjects.slice(0, 8)) {
+                for (const [oEn, oFr] of techObjects.slice(0, 6)) {
+                    for (const [dEn, dFr] of techDurations.slice(0, 2)) {
+                        addQ(
+                            "Temps & Aspects",
+                            `${sEn[0].toUpperCase() + sEn.slice(1)} ______ ${oEn} ${dEn}.`,
+                            `${sFr[0].toUpperCase() + sFr.slice(1)} optimise ${oFr} ${dFr}.`,
+                            ["has been optimizing", "optimized", "is optimizing", "had optimized"],
+                            0,
+                            `Avec « ${dEn} » pour une action commencée dans le passé et toujours en cours, l'anglais utilise le Present Perfect Continuous (« has been optimizing »).`
+                        );
+                    }
+                }
+            }
+
+            // --- Axe 2 : Conditionnels & Hypothèses (objectif ~315) ---
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects) {
+                    addQ(
+                        "Conditionnels & Hypothèses",
+                        `If ${sEn} had tested ${oEn} earlier, the launch ______ delayed.`,
+                        `Si ${sFr} avait testé ${oFr} plus tôt, le lancement n'aurait pas été retardé.`,
+                        ["would not have been", "will not be", "would not be", "was not"],
+                        0,
+                        "3e conditionnel (passif) : If + Past Perfect, would (not) have been + participe passé."
+                    );
+                    addQ(
+                        "Conditionnels & Hypothèses",
+                        `Were ${sEn} to upgrade ${oEn}, overall latency ______ by half.`,
+                        `Si ${sFr} mettait à niveau ${oFr}, la latence globale diminuerait de moitié.`,
+                        ["would drop", "will drop", "dropped", "would have dropped"],
+                        0,
+                        "« Were + sujet + to + BV » est l'inversion formelle C1 du 2e conditionnel ; la principale attend donc « would + base verbale »."
+                    );
+                    addQ(
+                        "Conditionnels & Hypothèses",
+                        `Had ${sEn} funded ${oEn} last year, it ______ operational today.`,
+                        `Si ${sFr} avait financé ${oFr} l'an dernier, il serait opérationnel aujourd'hui.`,
+                        ["would be", "would have been", "will be", "is"],
+                        0,
+                        "Conditionnel mixte (cause passée → conséquence présente « today ») : Had + participe passé, would + base verbale."
+                    );
+                }
+            }
+
+            // --- Axe 3 : Connecteurs logiques (objectif ~315) ---
+            const techObstacles = [
+                ["strict power limits", "des limites de puissance strictes"],
+                ["severe electromagnetic interference", "de fortes interférences électromagnétiques"],
+                ["budget restrictions", "des restrictions budgétaires"],
+                ["unexpected thermal drift", "une dérive thermique inattendue"],
+                ["supply chain delays", "des retards de chaîne d'approvisionnement"],
+                ["tight memory constraints", "des contraintes mémoire serrées"]
+            ];
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [obEn, obFr] of techObstacles) {
+                    addQ(
+                        "Connecteurs logiques",
+                        `______ ${obEn}, ${sEn} met every reliability benchmark.`,
+                        `Malgré ${obFr}, ${sFr} a atteint tous les critères de fiabilité.`,
+                        ["Despite", "Although", "Even though", "Whereas"],
+                        0,
+                        "« Despite » est une préposition et introduit un groupe nominal, contrairement aux conjonctions « Although / Even though / Whereas »."
+                    );
+                    addQ(
+                        "Connecteurs logiques",
+                        `${sEn[0].toUpperCase() + sEn.slice(1)} redesigned the circuit ______ ${obEn}.`,
+                        `${sFr[0].toUpperCase() + sFr.slice(1)} a reconçu le circuit en raison de ${obFr}.`,
+                        ["due to", "because", "since", "although"],
+                        0,
+                        "Devant un groupe nominal, on emploie la locution prépositive « due to » (ou « because of »), et non la conjonction « because »."
+                    );
+                }
+                for (const [cEn, cFr] of techConditions) {
+                    addQ(
+                        "Connecteurs logiques",
+                        `The safety protocol remains active ______ ${cEn}.`,
+                        `Le protocole de sécurité reste actif en cas où ${cFr} / au cas où cela se produirait (${cFr}).`,
+                        ["in case", "despite", "unless of", "in spite"],
+                        0,
+                        "« In case » suivi d'une proposition au présent exprime la précaution (« au cas où »)."
+                    );
+                    addQ(
+                        "Connecteurs logiques",
+                        `No data will be lost ______ ${cEn}, provided the buffer is flushed.`,
+                        `Aucune donnée ne sera perdue même si ${cFr}, à condition que le tampon soit vidé.`,
+                        ["even if", "despite", "due to", "however"],
+                        0,
+                        "« Even if » introduit une proposition subordonnée de concession hypothétique (« même si »)."
+                    );
+                }
+                for (const [oEn, oFr] of techObjects.slice(0, 4)) {
+                    addQ(
+                        "Connecteurs logiques",
+                        `${sEn[0].toUpperCase() + sEn.slice(1)} documented ${oEn} thoroughly ______ future engineers could maintain it.`,
+                        `${sFr[0].toUpperCase() + sFr.slice(1)} a documenté ${oFr} en détail afin que les futurs ingénieurs puissent le maintenir.`,
+                        ["so that", "in order to", "for to", "despite"],
+                        0,
+                        "Lorsque le sujet de la subordonnée de but change (« future engineers »), on emploie « so that » (+ modal), et non « in order to »."
+                    );
+                }
+            }
+
+            // --- Axe 4 : Prépositions (objectif ~315) ---
+            const prepPatterns = [
+                ["consists", "of", ["of", "in", "from", "with"], "se compose de", "Le verbe « consist » signifiant « être composé de » se construit obligatoirement avec « of »."],
+                ["relies heavily", "on", ["on", "of", "at", "from"], "repose fortement sur", "« Rely » est toujours suivi de la préposition « on » (ou « upon »)."],
+                ["is compatible", "with", ["with", "to", "for", "of"], "est compatible avec", "L'adjectif « compatible » se construit avec « with »."],
+                ["is responsible", "for", ["for", "of", "to", "about"], "est responsable de", "« Responsible » suivi d'une tâche ou d'un objet prend toujours la préposition « for »."],
+                ["focuses primarily", "on", ["on", "in", "at", "to"], "se concentre principalement sur", "Le verbe « focus » exige toujours la préposition « on »."],
+                ["prevents external noise", "from", ["from", "to", "of", "against"], "empêche le bruit externe de", "La structure fixe est « prevent someone/something from + V-ing »."]
+            ];
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects.slice(0, 6)) {
+                    for (const [vEn, ans, opts, vFr, exp] of prepPatterns.slice(0, 5)) {
+                        const ansIdx = opts.indexOf(ans);
+                        addQ(
+                            "Prépositions",
+                            `In this architecture, ${sEn} ${vEn} ______ ${oEn}.`,
+                            `Dans cette architecture, ${sFr} ${vFr} ${oFr}.`,
+                            opts,
+                            ansIdx,
+                            exp
+                        );
+                    }
+                }
+            }
+
+            // --- Axe 5 : Gérondif vs Infinitif (objectif ~315) ---
+            const gerundVerbs = [
+                ["avoided", "a évité de", "overheating", ["overheating", "to overheat", "overheat", "overheated"], "surchauffer", "« Avoid » est toujours suivi du gérondif (-ing), jamais de l'infinitif."],
+                ["postponed", "a reporté le fait de", "deploying", ["deploying", "to deploy", "deploy", "deployed"], "déployer", "« Postpone » se construit obligatoirement avec le gérondif (-ing)."],
+                ["considered", "a envisagé de", "replacing", ["replacing", "to replace", "replace", "replaced"], "remplacer", "« Consider » au sens d'« envisager » est toujours suivi du gérondif (-ing)."],
+                ["finished", "a terminé de", "calibrating", ["calibrating", "to calibrate", "calibrate", "calibrated"], "calibrer", "« Finish » exige toujours le gérondif (-ing)."],
+                ["managed", "a réussi à", "to stabilize", ["to stabilize", "stabilizing", "stabilize", "stabilized"], "stabiliser", "« Manage » se construit toujours avec l'infinitif complet « to + BV »."],
+                ["failed", "n'a pas réussi à", "to isolate", ["to isolate", "isolating", "isolate", "isolated"], "isoler", "« Fail » est toujours suivi de « to + base verbale »."]
+            ];
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects.slice(0, 5)) {
+                    for (const [vEn, vFr, ans, opts, actFr, exp] of gerundVerbs) {
+                        addQ(
+                            "Gérondif vs Infinitif",
+                            `${sEn[0].toUpperCase() + sEn.slice(1)} ${vEn} ______ ${oEn} during the stress test.`,
+                            `${sFr[0].toUpperCase() + sFr.slice(1)} ${vFr} ${actFr} ${oFr} durant le test de charge.`,
+                            opts,
+                            0,
+                            exp
+                        );
+                    }
+                }
+            }
+
+            // --- Axe 6 : Voix passive & Modaux (objectif ~315) ---
+            const modalPatterns = [
+                ["must be inspected", ["must be inspected", "must inspect", "must be inspecting", "must have inspect"], "doit être inspecté", "Passif après le modal « must » : must + be + participe passé."],
+                ["should have been verified", ["should have been verified", "should verify", "should be verifying", "should have verify"], "aurait dû être vérifié", "Regret ou reproche au passif dans le passé : should have been + participe passé."],
+                ["cannot be operated", ["cannot be operated", "cannot operate", "cannot be operating", "cannot operated"], "ne peut pas être utilisé", "Passif avec « cannot » : cannot + be + participe passé."],
+                ["is expected to undergo", ["is expected to undergo", "expects to undergo", "is expecting to undergo", "is expected undergoing"], "devrait subir", "Structure passive impersonnelle : be expected + to + base verbale."],
+                ["needs to be recalibrated", ["needs to be recalibrated", "needs recalibrate", "is needed recalibrating", "needs to recalibrate"], "doit être recalibré", "Avec un sujet inanimé qui subit l'action : need + to be + participe passé."]
+            ];
+            for (const [oEn, oFr] of techObjects) {
+                for (const [sEn, sFr] of techSubjects.slice(0, 6)) {
+                    for (const [ans, opts, frVerb, exp] of modalPatterns) {
+                        addQ(
+                            "Voix passive & Modaux",
+                            `According to ${sEn}, ${oEn} ______ before final delivery.`,
+                            `Selon ${sFr}, ${oFr} ${frVerb} avant la livraison finale.`,
+                            opts,
+                            0,
+                            exp
+                        );
+                    }
+                }
+            }
+
+            // --- Axe 7 : Accords & Pronoms (objectif ~315) ---
+            const uncountables = [
+                ["research data", "les données de recherche"],
+                ["laboratory equipment", "l'équipement de laboratoire"],
+                ["technical information", "les informations techniques"],
+                ["experimental evidence", "les preuves expérimentales"],
+                ["software documentation", "la documentation logicielle"],
+                ["engineering advice", "les conseils d'ingénierie"]
+            ];
+            for (const [uEn, uFr] of uncountables) {
+                for (const [sEn, sFr] of techSubjects) {
+                    addQ(
+                        "Accords & Pronoms",
+                        `The ${uEn} collected by ${sEn} ______ been archived securely.`,
+                        `${uFr[0].toUpperCase() + uFr.slice(1)} recueilli(e)s par ${sFr} ont été archivé(e)s en toute sécurité.`,
+                        ["has", "have", "are", "were"],
+                        0,
+                        `« ${uEn} » est indénombrable en anglais : il s'accorde toujours au singulier (« has been »).`
+                    );
+                    addQ(
+                        "Accords & Pronoms",
+                        `The number of anomalies detected by ${sEn} in the ${uEn} ______ decreased sharply.`,
+                        `Le nombre d'anomalies détectées par ${sFr} dans ${uFr} a fortement diminué.`,
+                        ["has", "have", "are", "were"],
+                        0,
+                        "Le noyau du sujet est « The number » (singulier), contrairement à « A number of » (pluriel) : on utilise donc « has »."
+                    );
+                }
+            }
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects) {
+                    addQ(
+                        "Accords & Pronoms",
+                        `The engineer ______ designed ${oEn} for ${sEn} won an IEEE award.`,
+                        `L'ingénieur qui a conçu ${oFr} pour ${sFr} a remporté un prix IEEE.`,
+                        ["who", "which", "whom", "whose"],
+                        0,
+                        "Pour un antécédent humain en fonction sujet (« designed »), on utilise le pronom relatif « who »."
+                    );
+                }
+            }
+
+            // --- Axe 8 : Faux amis & Syntaxe C1 (objectif ~315) ---
+            const c1Patterns = [
+                ["currently", ["currently", "actually", "eventually", "sensibly"], "actuellement", "« Currently » signifie « actuellement ». « Actually » est un faux ami qui signifie « en fait »."],
+                ["eventually", ["eventually", "actually", "currently", "possibly"], "finalement", "« Eventually » signifie « finalement / à terme », jamais « éventuellement » (possibly)."],
+                ["comprehensive", ["comprehensive", "comprehensive of", "comprehending", "sympathetic"], "complet / exhaustif", "« Comprehensive » est un faux ami qui signifie « complet / exhaustif », pas « compréhensif » (understanding)."],
+                ["accurate", ["accurate", "actual", "sensible", "convenient"], "précis / exact", "« Accurate » signifie « précis / exact ». « Actual » signifie « réel / effectif »."]
+            ];
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects.slice(0, 8)) {
+                    for (const [ans, opts, frAdv, exp] of c1Patterns.slice(0, 2)) {
+                        addQ(
+                            "Faux amis & Syntaxe C1",
+                            `${sEn[0].toUpperCase() + sEn.slice(1)} is ______ upgrading ${oEn} for the next mission.`,
+                            `${sFr[0].toUpperCase() + sFr.slice(1)} met ${frAdv} à niveau ${oFr} pour la prochaine mission.`,
+                            opts,
+                            0,
+                            exp
+                        );
+                    }
+                    addQ(
+                        "Faux amis & Syntaxe C1",
+                        `Rarely ______ ${sEn} encountered such instability in ${oEn}.`,
+                        `Rarement ${sFr} n'a rencontré une telle instabilité dans ${oFr}.`,
+                        ["has", "did", "was", "is"],
+                        0,
+                        "Un adverbe restrictif en tête de phrase (« Rarely ») déclenche l'inversion auxiliaire-sujet (« Rarely has + sujet + participe passé »)."
+                    );
+                }
+            }
+            for (const [sEn, sFr] of techSubjects) {
+                for (const [oEn, oFr] of techObjects.slice(0, 10)) {
+                    addQ(
+                        "Faux amis & Syntaxe C1",
+                        `Little ______ ${sEn} realize how fragile ${oEn} had become.`,
+                        `${sFr[0].toUpperCase() + sFr.slice(1)} ne se doutait guère à quel point ${oFr} était devenu fragile.`,
+                        ["did", "had", "was", "does"],
+                        0,
+                        "« Little » en tête de phrase au sens restrictif impose l'inversion au prétérit : « Little did + sujet + base verbale »."
+                    );
+                }
+            }
+
+            // Complément déterministe si besoin pour atteindre exactement 2 500 questions ENSEIRB
+            const extraVerbs = [
+                ["analyzed", "a analysé"], ["verified", "a vérifié"], ["calibrated", "a calibré"],
+                ["benchmarked", "a évalué"], ["simulated", "a simulé"], ["encrypted", "a chiffré"]
+            ];
+            for (const [vEn, vFr] of extraVerbs) {
+                for (const [sEn, sFr] of techSubjects) {
+                    for (const [oEn, oFr] of techObjects) {
+                        if (out.length >= 2500) break;
+                        addQ(
+                            "Temps & Aspects",
+                            `No sooner ______ ${sEn} ${vEn} ${oEn} than a new anomaly appeared.`,
+                            `À peine ${sFr} avait-il ${vFr.replace(/^a /, '')} ${oFr} qu'une nouvelle anomalie est apparue.`,
+                            ["had", "did", "has", "was"],
+                            0,
+                            "La structure C1 « No sooner + had + sujet + participe passé ... than ... » exprime l'immédiateté dans le passé."
+                        );
+                    }
+                    if (out.length >= 2500) break;
+                }
+                if (out.length >= 2500) break;
+            }
+
+            return out.slice(0, 2500);
+        }
+
+        /**
+         * Construit exactement 2 500 questions uniques 100 % TOEIC Part 5
+         * réparties sur 7 catégories officielles.
+         */
+        function buildToeicQuestions() {
+            const seenText = new Set();
+            const out = [];
+            const addQ = (category, question, translation, options, correct, explanation) => {
+                if (seenText.has(question)) return;
+                seenText.add(question);
+                out.push({
+                    id: `E${out.length + 1}`,
+                    track: 'toeic',
+                    category,
+                    question,
+                    translation,
+                    options,
+                    correct,
+                    explanation
+                });
+            };
+
+            const flagshipToeic = [
+                ["TOEIC · Familles de mots", "The board praised Ms. Sato for her ______ management of the regional merger.", "Le conseil d'administration a félicité Mme Sato pour sa gestion efficace de la fusion régionale.", ["effect", "effective", "effectively", "effectiveness"], 1, "Entre un déterminant possessif (« her ») et un nom (« management »), il faut un adjectif qualificatif (« effective »)."],
+                ["TOEIC · Familles de mots", "All expense reports must be submitted ______ to ensure timely reimbursement.", "Toutes les notes de frais doivent être soumises rapidement pour garantir un remboursement dans les délais.", ["prompt", "promptly", "promptness", "prompted"], 1, "Pour modifier le verbe « submitted », on emploie un adverbe de manière (« promptly »)."],
+                ["TOEIC · Pronoms & Déterminants", "The marketing director prepared the quarterly presentation entirely by ______.", "La directrice marketing a préparé la présentation trimestrielle entièrement par elle-même.", ["her", "hers", "herself", "she"], 2, "L'expression « by + pronom réfléchi » (« by herself ») signifie « toute seule / sans aide »."],
+                ["TOEIC · Temps & Voix Passive", "The new warehouse in Lyon ______ by the end of next quarter.", "Le nouvel entrepôt de Lyon sera achevé d'ici la fin du prochain trimestre.", ["completes", "will have been completed", "has completed", "is completing"], 1, "« By the end of next quarter » + sujet inanimé (« warehouse ») impose le futur antérieur passif (« will have been completed »)."],
+                ["TOEIC · Connecteurs & Prépositions", "______ the updated travel policy, receipts are required for all meals exceeding $25.", "Conformément à la politique de voyage mise à jour, des reçus sont exigés pour tout repas dépassant 25 $.", ["In accordance with", "Provided that", "Whereas", "Even though"], 0, "« In accordance with » est une locution prépositive TOEIC classique signifiant « conformément à »."],
+                ["TOEIC · Business & Finance", "Quarterly operating costs rose slightly, ______ strong revenue growth in Europe offset the increase.", "Les coûts d'exploitation trimestriels ont légèrement augmenté, mais une forte croissance du chiffre d'affaires en Europe a compensé cette hausse.", ["yet", "despite", "due to", "moreover"], 0, "« Yet » sert de conjonction de coordination d'opposition (« mais / pourtant ») reliant deux propositions indépendantes."],
+                ["TOEIC · RH & Contrats", "Applicants with at least five years of auditing experience will be given ______.", "Les candidats disposant d'au moins cinq ans d'expérience en audit seront prioritaires.", ["prefer", "preferable", "preference", "preferably"], 2, "Après le verbe « be given », on attend un nom complément d'objet (« preference » : être prioritaire)."],
+                ["TOEIC · Logistique & E-mails", "Please notify the shipping desk ______ advance if your delivery address changes.", "Veuillez prévenir le service d'expédition à l'avance si votre adresse de livraison change.", ["on", "in", "at", "by"], 1, "L'expression idiomatique fixe au TOEIC est « in advance » (« à l'avance »)."]
+            ];
+            flagshipToeic.forEach(q => addQ(...q));
+
+            const companies = [
+                ["Apex Logistics", "Apex Logistics"],
+                ["Meridian Holdings", "Meridian Holdings"],
+                ["Vanguard Solutions", "Vanguard Solutions"],
+                ["Northstar Retail", "Northstar Retail"],
+                ["Clearview Consulting", "Clearview Consulting"],
+                ["Summit Manufacturing", "Summit Manufacturing"],
+                ["Crestline Pharma", "Crestline Pharma"],
+                ["Harborview Freight", "Harborview Freight"],
+                ["Solstice Energy", "Solstice Energy"],
+                ["Bridgewater Finance", "Bridgewater Finance"],
+                ["Veridian Telecom", "Veridian Telecom"],
+                ["Kestrel Aviation", "Kestrel Aviation"]
+            ];
+
+            const departments = [
+                ["the accounting department", "le service comptabilité"],
+                ["the human resources office", "le service des ressources humaines"],
+                ["the procurement division", "la division achats"],
+                ["the customer support team", "l'équipe support client"],
+                ["the executive committee", "le comité de direction"],
+                ["the legal counsel", "le service juridique"],
+                ["the regional sales team", "l'équipe commerciale régionale"],
+                ["the quality assurance unit", "l'unité assurance qualité"],
+                ["the public relations office", "le service relations publiques"],
+                ["the supply chain desk", "le bureau chaîne logistique"]
+            ];
+
+            // --- 1. TOEIC · Familles de mots (~360) ---
+            const wordFamilies = [
+                ["significantly", ["significantly", "significant", "significance", "signify"], "considérablement", "Adverbe requis pour modifier le verbe ou le participe (« significantly »)."],
+                ["reliable", ["reliable", "rely", "reliably", "reliability"], "fiable", "Adjectif requis devant le nom (« reliable »)."],
+                ["productivity", ["productivity", "productive", "productively", "produce"], "la productivité", "Nom requis après le verbe/déterminant (« productivity »)."],
+                ["confidential", ["confidential", "confidentially", "confidentiality", "confide"], "confidentiel", "Adjectif qualificatif requis (« confidential »)."],
+                ["expansion", ["expansion", "expand", "expansive", "expansively"], "l'expansion", "Nom requis après « the » (« expansion »)."],
+                ["thoroughly", ["thoroughly", "thorough", "thoroughness", "through"], "minutieusement", "Adverbe requis pour qualifier l'action verbale (« thoroughly »)."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frMeaning, exp] of wordFamilies) {
+                        let qEn, qFr;
+                        if (ans === "significantly") {
+                            qEn = `${cEn} reported that ${dEn} ______ reduced overhead expenses this quarter.`;
+                            qFr = `${cFr} a indiqué que ${dFr} a ${frMeaning} réduit les frais généraux ce trimestre.`;
+                        } else if (ans === "reliable") {
+                            qEn = `${cEn} is seeking a ______ vendor to assist ${dEn} next year.`;
+                            qFr = `${cFr} recherche un fournisseur ${frMeaning} pour accompagner ${dFr} l'an prochain.`;
+                        } else if (ans === "productivity") {
+                            qEn = `The new workflow at ${cEn} boosted overall ______ across ${dEn}.`;
+                            qFr = `Le nouveau flux de travail chez ${cFr} a stimulé ${frMeaning} globale au sein de ${dFr}.`;
+                        } else if (ans === "confidential") {
+                            qEn = `All client records handled by ${dEn} at ${cEn} remain strictly ______.`;
+                            qFr = `Tous les dossiers clients traités par ${dFr} chez ${cFr} restent strictement ${frMeaning}s.`;
+                        } else if (ans === "expansion") {
+                            qEn = `${cEn} approved the ______ of ${dEn} into Asian markets.`;
+                            qFr = `${cFr} a approuvé ${frMeaning} de ${dFr} sur les marchés asiatiques.`;
+                        } else {
+                            qEn = `Before signing, ${dEn} at ${cEn} reviewed the contract ______.`;
+                            qFr = `Avant de signer, ${dFr} chez ${cFr} a examiné le contrat ${frMeaning}.`;
+                        }
+                        addQ("TOEIC · Familles de mots", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // --- 2. TOEIC · Pronoms & Déterminants (~360) ---
+            const pronounPatterns = [
+                ["itself", ["itself", "its", "it", "them"], "elle-même / lui-même", "Pronom réfléchi (« itself ») renvoyant au sujet singulier inanimé."],
+                ["whose", ["whose", "who", "which", "whom"], "dont", "« Whose » indique la possession devant un nom sans article."],
+                ["each", ["each", "every of", "all of", "both"], "chacun", "« Each » s'emploie devant un nom singulier ou dans « each of + pluriel » avec un verbe au singulier."],
+                ["those", ["those", "that", "them", "they"], "ceux", "« Those » remplace un nom pluriel déjà mentionné dans une comparaison (« compared with those of »)."],
+                ["anyone", ["anyone", "someone of", "whoever of", "every"], "quiconque / toute personne", "« Anyone who » signifie « toute personne qui » dans les annonces professionnelles TOEIC."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frTxt, exp] of pronounPatterns) {
+                        let qEn, qFr;
+                        if (ans === "itself") {
+                            qEn = `${cEn} prides ______ on the responsiveness of ${dEn}.`;
+                            qFr = `${cFr} est fière (${frTxt}) de la réactivité de ${dFr}.`;
+                        } else if (ans === "whose") {
+                            qEn = `The consultant ______ proposal ${cEn} selected will meet ${dEn} on Monday.`;
+                            qFr = `Le consultant ${frTxt} ${cFr} a retenu la proposition rencontrera ${dFr} lundi.`;
+                        } else if (ans === "each") {
+                            qEn = `At ${cEn}, ______ member of ${dEn} receives an annual training stipend.`;
+                            qFr = `Chez ${cFr}, chaque membre de ${dFr} reçoit une allocation annuelle de formation.`;
+                        } else if (ans === "those") {
+                            qEn = `The safety standards of ${dEn} at ${cEn} surpass ______ of its main competitors.`;
+                            qFr = `Les normes de sécurité de ${dFr} chez ${cFr} dépassent ${frTxt} de ses principaux concurrents.`;
+                        } else {
+                            qEn = `${cEn} invites ______ interested in joining ${dEn} to submit a portfolio.`;
+                            qFr = `${cFr} invite toute personne intéressée pour rejoindre ${dFr} à soumettre un portfolio.`;
+                        }
+                        addQ("TOEIC · Pronoms & Déterminants", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // --- 3. TOEIC · Temps & Voix Passive (~360) ---
+            const toeicTensePatterns = [
+                ["will be relocated", ["will be relocated", "will relocate", "relocating", "has relocated"], "sera relocalisé", "Futur passif (« will be + participe passé ») car le sujet subit l'action."],
+                ["has been expanding", ["has been expanding", "expanded", "expands", "was expanding"], "se développe", "Present Perfect Continuous avec « since » pour une action toujours en cours."],
+                ["was appointed", ["was appointed", "appointed", "has appointed", "appoints"], "a été nommé", "Prétérit passif avec date passée précise (« last month »)."],
+                ["had already signed", ["had already signed", "has already signed", "already signs", "will sign"], "avait déjà signé", "Past Perfect pour une action antérieure à un autre événement passé."],
+                ["is scheduled to open", ["is scheduled to open", "schedules to open", "is scheduling to open", "scheduled opening"], "doit ouvrir", "Expression passive TOEIC incontournable : « be scheduled to + BV »."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frV, exp] of toeicTensePatterns) {
+                        let qEn, qFr;
+                        if (ans === "will be relocated") {
+                            qEn = `Next spring, ${dEn} of ${cEn} ______ to the new downtown campus.`;
+                            qFr = `Au printemps prochain, ${dFr} de ${cFr} ${frV} sur le nouveau campus du centre-ville.`;
+                        } else if (ans === "has been expanding") {
+                            qEn = `Since 2021, ${cEn} ______ ${dEn} to handle international accounts.`;
+                            qFr = `Depuis 2021, ${cFr} développe ${dFr} pour gérer les comptes internationaux.`;
+                        } else if (ans === "was appointed") {
+                            qEn = `Last month, a senior analyst at ${cEn} ______ to lead ${dEn}.`;
+                            qFr = `Le mois dernier, un analyste senior chez ${cFr} ${frV} pour diriger ${dFr}.`;
+                        } else if (ans === "had already signed") {
+                            qEn = `Before ${dEn} finalized the audit, ${cEn} ______ the renewal agreement.`;
+                            qFr = `Avant que ${dFr} ne finalise l'audit, ${cFr} ${frV} l'accord de renouvellement.`;
+                        } else {
+                            qEn = `The new branch managed by ${dEn} for ${cEn} ______ on October 15.`;
+                            qFr = `La nouvelle agence gérée par ${dFr} pour ${cFr} ${frV} le 15 octobre.`;
+                        }
+                        addQ("TOEIC · Temps & Voix Passive", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // --- 4. TOEIC · Connecteurs & Prépositions (~360) ---
+            const toeicPrepPatterns = [
+                ["prior to", ["prior to", "before than", "until to", "ahead"], "avant", "« Prior to » est l'équivalent formel TOEIC de « before » devant un nom ou un gérondif."],
+                ["as of", ["as of", "as for", "until of", "by of"], "à compter du", "« As of » suivi d'une date signifie « à compter du / dès le »."],
+                ["on behalf of", ["on behalf of", "in behalf to", "by behalf of", "for behalf of"], "au nom de", "Expression fixe très fréquente au TOEIC : « on behalf of » (« au nom de »)."],
+                ["in lieu of", ["in lieu of", "instead", "in place", "rather"], "au lieu de", "« In lieu of » est une locution prépositive formelle signifiant « au lieu de / en remplacement de »."],
+                ["subject to", ["subject to", "subjected of", "dependent of", "liable of"], "soumis à", "L'expression fixe « subject to + nom » signifie « soumis à / sous réserve de »."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frP, exp] of toeicPrepPatterns) {
+                        let qEn, qFr;
+                        if (ans === "prior to") {
+                            qEn = `All interns at ${cEn} must complete orientation with ${dEn} ______ starting work.`;
+                            qFr = `Tous les stagiaires de ${cFr} doivent suivre l'accueil avec ${dFr} ${frP} de commencer.`;
+                        } else if (ans === "as of") {
+                            qEn = `______ Monday morning, ${dEn} at ${cEn} will operate on extended hours.`;
+                            qFr = `${frP[0].toUpperCase() + frP.slice(1)} lundi matin, ${dFr} chez ${cFr} fonctionnera sur des horaires étendus.`;
+                        } else if (ans === "on behalf of") {
+                            qEn = `The director spoke ______ ${dEn} during the annual summit at ${cEn}.`;
+                            qFr = `Le directeur a pris la parole ${frP} ${dFr} lors du sommet annuel de ${cFr}.`;
+                        } else if (ans === "in lieu of") {
+                            qEn = `${cEn} offered extra leave ______ a cash bonus to members of ${dEn}.`;
+                            qFr = `${cFr} a proposé des congés supplémentaires ${frP} d'une prime aux membres de ${dFr}.`;
+                        } else {
+                            qEn = `Budget requests from ${dEn} at ${cEn} are ______ final executive approval.`;
+                            qFr = `Les demandes budgétaires de ${dFr} chez ${cFr} sont ${frP} l'approbation finale de la direction.`;
+                        }
+                        addQ("TOEIC · Connecteurs & Prépositions", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // --- 5. TOEIC · Business & Finance (~360) ---
+            const financePatterns = [
+                ["revenue", ["revenue", "receipt", "refund", "remuneration"], "chiffre d'affaires", "« Revenue » désigne le chiffre d'affaires / les revenus d'une entreprise."],
+                ["forecast", ["forecast", "forfeit", "forehead", "forgive"], "prévision", "« Forecast » signifie « prévision » (financière, commerciale ou météo)."],
+                ["reimburse", ["reimburse", "remit of", "reduce", "retain"], "rembourser", "« Reimburse » signifie « rembourser » des frais professionnels engagés."],
+                ["allocate", ["allocate", "alleviate", "alternate", "alleged"], "allouer", "« Allocate » (funds/budget/resources) signifie « allouer / affecter »."],
+                ["profitable", ["profitable", "proficient", "prolific", "prominent"], "rentable", "« Profitable » signifie « rentable / bénéficiaire »."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frW, exp] of financePatterns) {
+                        let qEn, qFr;
+                        if (ans === "revenue") {
+                            qEn = `Thanks to ${dEn}, ${cEn} achieved record annual ______ last fiscal year.`;
+                            qFr = `Grâce à ${dFr}, ${cFr} a atteint un ${frW} annuel record lors du dernier exercice.`;
+                        } else if (ans === "forecast") {
+                            qEn = `Analysts at ${cEn} updated the Q4 earnings ______ with input from ${dEn}.`;
+                            qFr = `Les analystes de ${cFr} ont mis à jour la ${frW} de résultats du T4 avec l'aide de ${dFr}.`;
+                        } else if (ans === "reimburse") {
+                            qEn = `${cEn} will ______ staff in ${dEn} for approved conference travel costs.`;
+                            qFr = `${cFr} va ${frW} le personnel de ${dFr} pour les frais de déplacement approuvés.`;
+                        } else if (ans === "allocate") {
+                            qEn = `Next year, ${cEn} plans to ______ additional funds to ${dEn}.`;
+                            qFr = `L'an prochain, ${cFr} prévoit d'${frW} des fonds supplémentaires à ${dFr}.`;
+                        } else {
+                            qEn = `Restructuring ${dEn} made ${cEn} far more ______ within six months.`;
+                            qFr = `La restructuration de ${dFr} a rendu ${cFr} bien plus ${frW} en six mois.`;
+                        }
+                        addQ("TOEIC · Business & Finance", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // --- 6. TOEIC · RH & Contrats (~360) ---
+            const hrPatterns = [
+                ["eligible", ["eligible", "legible", "edible", "tangible"], "éligible / ayant droit", "« Eligible for » signifie « éligible à / pouvant prétendre à »."],
+                ["mandatory", ["mandatory", "momentary", "monetary", "marginal"], "obligatoire", "« Mandatory » signifie « obligatoire » (synonyme de « compulsory »)."],
+                ["qualifications", ["qualifications", "quantities", "quotations", "queries"], "qualifications", "« Qualifications » désigne les diplômes, compétences et expériences requis pour un poste."],
+                ["comply", ["comply", "apply", "reply", "supply"], "se conformer", "« Comply with » signifie « se conformer à / respecter » un règlement ou un contrat."],
+                ["probation", ["probation", "prohibition", "promotion", "provision"], "période d'essai", "« Probation period » désigne la période d'essai d'un nouvel employé."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frW, exp] of hrPatterns) {
+                        let qEn, qFr;
+                        if (ans === "eligible") {
+                            qEn = `Full-time employees in ${dEn} at ${cEn} are ______ for health benefits.`;
+                            qFr = `Les employés à temps plein de ${dFr} chez ${cFr} sont ${frW}s à la mutuelle santé.`;
+                        } else if (ans === "mandatory") {
+                            qEn = `Attendance at the compliance workshop hosted by ${dEn} at ${cEn} is ______.`;
+                            qFr = `La présence à l'atelier conformité organisé par ${dFr} chez ${cFr} est ${frW}.`;
+                        } else if (ans === "qualifications") {
+                            qEn = `Candidates applying to ${dEn} at ${cEn} must meet all listed ______.`;
+                            qFr = `Les candidats postulant à ${dFr} chez ${cFr} doivent répondre à toutes les ${frW} listées.`;
+                        } else if (ans === "comply") {
+                            qEn = `Every contractor working with ${dEn} at ${cEn} must ______ with safety rules.`;
+                            qFr = `Chaque prestataire travaillant avec ${dFr} chez ${cFr} doit ${frW} aux règles de sécurité.`;
+                        } else {
+                            qEn = `New hires in ${dEn} at ${cEn} complete a 90-day ______ period.`;
+                            qFr = `Les nouvelles recrues de ${dFr} chez ${cFr} effectuent une ${frW} de 90 jours.`;
+                        }
+                        addQ("TOEIC · RH & Contrats", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // --- 7. TOEIC · Logistique & E-mails (~360) ---
+            const logisticsPatterns = [
+                ["enclosed", ["enclosed", "disclosed", "exposed", "composed"], "ci-joint", "« Enclosed » (ou « attached » par e-mail) signifie « ci-joint » dans la correspondance pro."],
+                ["inconvenience", ["inconvenience", "independence", "inference", "insistence"], "désagrément", "Formule polie TOEIC classique : « We apologize for any inconvenience »."],
+                ["expedite", ["expedite", "expire", "export", "expose"], "accélérer", "« Expedite » (a shipment/order) signifie « accélérer / traiter en priorité »."],
+                ["inventory", ["inventory", "invention", "investment", "invitation"], "inventaire / stock", "« Inventory » désigne les stocks ou l'inventaire d'une entreprise."],
+                ["inquiries", ["inquiries", "injuries", "inflows", "inputs"], "demandes de renseignements", "« Inquiries » (ou « enquiries ») signifie « demandes de renseignements »."]
+            ];
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments.slice(0, 6)) {
+                    for (const [ans, opts, frW, exp] of logisticsPatterns) {
+                        let qEn, qFr;
+                        if (ans === "enclosed") {
+                            qEn = `Please find ______ the revised invoice prepared by ${dEn} at ${cEn}.`;
+                            qFr = `Veuillez trouver ${frW} la facture révisée préparée par ${dFr} chez ${cFr}.`;
+                        } else if (ans === "inconvenience") {
+                            qEn = `${cEn} and ${dEn} apologize for any ______ caused by the server maintenance.`;
+                            qFr = `${cFr} et ${dFr} s'excusent pour tout ${frW} causé par la maintenance serveur.`;
+                        } else if (ans === "expedite") {
+                            qEn = `${dEn} at ${cEn} arranged courier delivery to ______ the urgent order.`;
+                            qFr = `${dFr} chez ${cFr} a organisé un coursier pour ${frW} la commande urgente.`;
+                        } else if (ans === "inventory") {
+                            qEn = `${cEn} asked ${dEn} to conduct a full warehouse ______ before Friday.`;
+                            qFr = `${cFr} a demandé à ${dFr} de réaliser un ${frW} complet de l'entrepôt avant vendredi.`;
+                        } else {
+                            qEn = `Please direct all billing ______ regarding ${cEn} to ${dEn}.`;
+                            qFr = `Veuillez adresser toutes les ${frW} de facturation concernant ${cFr} à ${dFr}.`;
+                        }
+                        addQ("TOEIC · Logistique & E-mails", qEn, qFr, opts, 0, exp);
+                    }
+                }
+            }
+
+            // Complément si nécessaire pour atteindre exactement 2 500 questions TOEIC
+            for (const [cEn, cFr] of companies) {
+                for (const [dEn, dFr] of departments) {
+                    if (out.length >= 2500) break;
+                    addQ(
+                        "TOEIC · Logistique & E-mails",
+                        `Customers may contact ${dEn} at ${cEn} ______ further assistance.`,
+                        `Les clients peuvent contacter ${dFr} chez ${cFr} pour obtenir une aide supplémentaire.`,
+                        ["for", "to", "at", "with"],
+                        0,
+                        "La préposition « for » introduit le but ou le motif d'une prise de contact (« contact someone for assistance »)."
+                    );
+                }
+                if (out.length >= 2500) break;
+            }
+
+            return out.slice(0, 2500);
+        }
+
+        const TECH_QUESTIONS = buildTechQuestions();
+        const TOEIC_QUESTIONS = buildToeicQuestions();
+        const QUESTION_BANK = [...TECH_QUESTIONS, ...TOEIC_QUESTIONS];
+
+        // =========================================================================
+        // 2. UTILITAIRES DE DATES, POOLS ET SHUFFLE DES OPTIONS
+        // =========================================================================
+
+        function getTodayKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getDateKeyOffset(daysOffset) {
+            const d = new Date();
+            d.setDate(d.getDate() + daysOffset);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function getDayNumber(dateKey) {
+            const [y, m, d] = dateKey.split('-').map(Number);
+            return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+        }
+
+        function getPoolForTrack(track) {
+            if (track === 'toeic') return TOEIC_QUESTIONS;
+            if (track === 'tech') return TECH_QUESTIONS;
+            return QUESTION_BANK;
+        }
+
+        function getTrackLabel(track) {
+            if (track === 'toeic') return '100% TOEIC Part 5';
+            if (track === 'tech') return 'ENSEIRB · B2/C1';
+            return 'Programme Complet';
+        }
+
+        function shuffleQuestionOptions(q, seed) {
+            const indices = [0, 1, 2, 3];
+            const shuffledIdx = seededShuffle(indices, seed);
+            const newOptions = shuffledIdx.map(i => q.options[i]);
+            const newCorrect = shuffledIdx.indexOf(q.correct);
+            return { ...q, options: newOptions, correct: newCorrect };
+        }
+
+        /** Sélectionne 10 questions quotidiennes sans répétition pendant tout le cycle */
+        function getDailyQuestions(dateKey, track) {
+            const pool = getPoolForTrack(track);
+            const cycleSize = Math.floor(pool.length / 10);
+            const dayNum = getDayNumber(dateKey);
+            const cycleIndex = Math.floor(dayNum / cycleSize);
+            const slotIndex = ((dayNum % cycleSize) + cycleSize) % cycleSize;
+
+            const masterSeed = hashString(`daily-${track}-cycle-${cycleIndex}`);
+            const orderedPool = seededShuffle(pool, masterSeed);
+            const slice = orderedPool.slice(slotIndex * 10, slotIndex * 10 + 10);
+            return slice.map((q, idx) => shuffleQuestionOptions(q, hashString(`${dateKey}-${q.id}-${idx}`)));
+        }
+
+        /** Sélectionne N questions aléatoires en priorisant les jamais vues */
+        function getRandomQuestions(count, track, seenIds) {
+            const pool = getPoolForTrack(track);
+            const seenSet = new Set(seenIds || []);
+            const unseen = pool.filter(q => !seenSet.has(q.id));
+            const seen = pool.filter(q => seenSet.has(q.id));
+            const seed = Date.now() ^ Math.floor(Math.random() * 1e9);
+
+            const shuffledUnseen = seededShuffle(unseen, seed);
+            const shuffledSeen = seededShuffle(seen, seed + 7);
+            const selected = [...shuffledUnseen, ...shuffledSeen].slice(0, Math.min(count, pool.length));
+            return selected.map((q, idx) => shuffleQuestionOptions(q, seed + idx * 31));
+        }
+
+        /** Sélectionne N questions d'une catégorie donnée en priorisant les jamais vues */
+        function getCategoryQuestions(category, count, track, seenIds) {
+            const pool = getPoolForTrack(track).filter(q => q.category === category);
+            const seenSet = new Set(seenIds || []);
+            const unseen = pool.filter(q => !seenSet.has(q.id));
+            const seen = pool.filter(q => seenSet.has(q.id));
+            const seed = Date.now() ^ hashString(category);
+
+            const selected = [
+                ...seededShuffle(unseen, seed),
+                ...seededShuffle(seen, seed + 19)
+            ].slice(0, Math.min(count, pool.length));
+            return selected.map((q, idx) => shuffleQuestionOptions(q, seed + idx * 17));
+        }
+
+        /** Sélectionne un examen blanc équilibré sur toutes les catégories du track */
+        function getBalancedExamQuestions(track, totalCount, seenIds) {
+            const pool = getPoolForTrack(track);
+            const categories = [...new Set(pool.map(q => q.category))];
+            const perCat = Math.ceil(totalCount / categories.length);
+            const seenSet = new Set(seenIds || []);
+            const seed = Date.now() ^ hashString(`exam-${track}`);
+            let picked = [];
+
+            categories.forEach((cat, cIdx) => {
+                const catPool = pool.filter(q => q.category === cat);
+                const unseen = seededShuffle(catPool.filter(q => !seenSet.has(q.id)), seed + cIdx * 13);
+                const seen = seededShuffle(catPool.filter(q => seenSet.has(q.id)), seed + cIdx * 29);
+                picked.push(...[...unseen, ...seen].slice(0, perCat));
+            });
+
+            picked = seededShuffle(picked, seed + 99).slice(0, totalCount);
+            return picked.map((q, idx) => shuffleQuestionOptions(q, seed + idx * 43));
+        }
+
+        // =========================================================================
+        // 3. ÉTAT APPLICATIF & SYNCHRONISATION FIREBASE AUTOMATIQUE
+        // =========================================================================
+
+        function getDefaultUserData() {
+            return {
+                completedDays: {},      // { "YYYY-MM-DD": { score, total, track, review: [...] } }
+                totalQuizzes: 0,
+                totalAnswered: 0,
+                totalCorrect: 0,
+                bestScore: null,
+                categoryStats: {},      // { "Cat": { correct, total } }
+                seenIds: [],
+                preferences: {
+                    track: 'all',
+                    seriesLength: 10,
+                    autoTranslation: false,
+                    toeicTimer: false,
+                    theme: 'dark'
+                }
+            };
+        }
+
+        let userData = getDefaultUserData();
+        let currentAccount = null; // { username, usernameLower }
+        let fbAuth = null;
+        let fbDb = null;
+        let cloudReady = false;
+        let cloudInitPromise = null;
+        let unsubscribeAccountSnap = null;
+        let isApplyingRemoteUpdate = false;
+        let authMode = 'login';
+        let resetConfirmArmed = false;
+
+        // État du quiz actif
+        let quizState = {
+            mode: 'daily', // 'daily' | 'random' | 'category' | 'mistakes' | 'toeic-exam' | 'enseirb-exam'
+            label: 'Défi du jour',
+            track: 'all',
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            review: [],
+            globalSecondsLeft: 0,
+            questionSecondsLeft: 0,
+            timerInterval: null
+        };
+
+        const APP_ID = typeof window.__app_id !== 'undefined' ? String(window.__app_id) : 'eenglishprep';
+
+        /** Hachage SHA-256 salé (avec repli JS pur si contexte non sécurisé) */
+        async function hashPassword(password, salt) {
+            const input = `${salt}::${password}::eenglishprep_v1`;
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const data = new TextEncoder().encode(input);
+                    const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(hashBuffer))
+                        .map(b => b.toString(16).padStart(2, '0'))
+                        .join('');
+                }
+            } catch (_) { /* repli ci-dessous */ }
+            // Repli déterministe si crypto.subtle indisponible
+            let h1 = hashString(input);
+            let h2 = hashString(input.split('').reverse().join(''));
+            return `${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`;
+        }
+
+        function generateSalt() {
+            const bytes = new Uint8Array(12);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
         function formatCloudError(err, fallback = "Impossible de joindre le serveur de sauvegarde.") {
             const code = (err && err.code) ? String(err.code) : '';
             if (code.includes('operation-not-allowed')) {
-                return "La connexion anonyme n'est pas encore activée dans tes paramètres d'authentification.";
+                return "La connexion anonyme n'est pas encore activée dans Firebase Authentication.";
             }
             if (code.includes('unauthorized-domain')) {
-                return "Ce domaine n'est pas encore autorisé dans tes paramètres d'authentification.";
+                return "Ce domaine n'est pas encore ajouté dans Firebase → Authentication → Paramètres → Domaines autorisés.";
             }
             if (code.includes('permission-denied')) {
-                return "Accès refusé par les règles de la base de données. Vérifie que tes règles sont bien publiées.";
+                return "Accès refusé par les règles Firestore. Vérifie que tes règles sont bien publiées.";
             }
             if (code.includes('unavailable') || code.includes('network-request-failed')) {
-                return "Impossible de joindre la base de données. Vérifie que Firestore Database est bien créée dans ta console Firebase (et essaie de désactiver ton bloqueur de pub sur ce site).";
+                return "Impossible de joindre la base de données. Vérifie ta connexion, que Firestore est créé, et désactive ton bloqueur de pub sur ce site si besoin.";
             }
             return (err && err.message) ? err.message : fallback;
         }
-// ... existing code ... -->
-                if (!fbDb) {
+
+        function setCloudStatusUI(state, message) {
+            const dot = els.authCloudDot;
+            const text = els.authCloudText;
+            const box = els.authCloudStatus;
+            if (!dot || !text || !box) return;
+            text.textContent = message;
+            dot.className = 'w-2 h-2 rounded-full shrink-0';
+            box.className = 'rounded-xl px-3.5 py-2 text-[11px] font-semibold flex items-center gap-2 border';
+            if (state === 'ok') {
+                dot.classList.add('bg-emerald-400');
+                box.classList.add('bg-emerald-500/10', 'border-emerald-500/25', 'text-emerald-700', 'dark:text-emerald-300');
+            } else if (state === 'err') {
+                dot.classList.add('bg-rose-400');
+                box.classList.add('bg-rose-500/10', 'border-rose-500/25', 'text-rose-700', 'dark:text-rose-300');
+            } else {
+                dot.classList.add('bg-amber-400', 'animate-pulse');
+                box.classList.add('bg-slate-50', 'dark:bg-slate-800/60', 'border-slate-200', 'dark:border-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            }
+        }
+
+        async function ensureCloudReady() {
+            if (cloudReady && fbAuth?.currentUser && fbDb) return true;
+            if (cloudInitPromise) return cloudInitPromise;
+
+            cloudInitPromise = (async () => {
+                setCloudStatusUI('loading', 'Connexion au service de synchronisation...');
+                try {
                     const rawConfig = typeof window.__firebase_config !== 'undefined' ? window.__firebase_config : null;
                     const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
                     if (!firebaseConfig || !firebaseConfig.apiKey) {
-                        throw new Error("Configuration Firebase manquante ou invalide.");
+                        throw new Error("Configuration cloud manquante.");
                     }
+
                     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
                     fbAuth = getAuth(app);
-                    try {
-                        fbDb = initializeFirestore(app, {
-                            experimentalForceLongPolling: true,
-                            useFetchStreams: false
-                        });
-                    } catch (fsErr) {
-                        fbDb = getFirestore(app);
+                    if (!fbDb) {
+                        try {
+                            fbDb = initializeFirestore(app, {
+                                experimentalForceLongPolling: true,
+                                useFetchStreams: false
+                            });
+                        } catch (_) {
+                            fbDb = getFirestore(app);
+                        }
                     }
-                    db = fbDb;
+
+                    if (!fbAuth.currentUser) {
+                        const customToken = typeof window.__initial_auth_token !== 'undefined' ? window.__initial_auth_token : null;
+                        if (customToken) {
+                            try {
+                                await signInWithCustomToken(fbAuth, customToken);
+                            } catch (_) {
+                                await signInAnonymously(fbAuth);
+                            }
+                        } else {
+                            await signInAnonymously(fbAuth);
+                        }
+                    }
+
+                    cloudReady = true;
+                    setCloudStatusUI('ok', 'Sauvegarde automatique cloud active sur tous tes appareils');
+                    return true;
+                } catch (err) {
+                    cloudReady = false;
+                    setCloudStatusUI('err', formatCloudError(err));
+                    return false;
+                } finally {
+                    cloudInitPromise = null;
                 }
-// ... existing code ... -->
+            })();
+
+            return cloudInitPromise;
+        }
+
+        function getAccountDocRef(usernameLower) {
+            return doc(fbDb, 'artifacts', APP_ID, 'public', 'data', 'accounts', usernameLower);
+        }
+
+        function normalizeUserData(raw) {
+            const def = getDefaultUserData();
+            if (!raw || typeof raw !== 'object') return def;
+            return {
+                completedDays: raw.completedDays && typeof raw.completedDays === 'object' ? raw.completedDays : {},
+                totalQuizzes: Number(raw.totalQuizzes) || 0,
+                totalAnswered: Number(raw.totalAnswered) || 0,
+                totalCorrect: Number(raw.totalCorrect) || 0,
+                bestScore: typeof raw.bestScore === 'number' ? raw.bestScore : null,
+                categoryStats: raw.categoryStats && typeof raw.categoryStats === 'object' ? raw.categoryStats : {},
+                seenIds: Array.isArray(raw.seenIds) ? raw.seenIds : [],
+                preferences: {
+                    ...def.preferences,
+                    ...(raw.preferences && typeof raw.preferences === 'object' ? raw.preferences : {})
+                }
+            };
+        }
+
+        /** Sauvegarde automatique dans Firestore si un compte est connecté */
+        async function saveUserData() {
+            if (isApplyingRemoteUpdate) return;
+            if (!currentAccount || !cloudReady || !fbAuth?.currentUser || !fbDb) return;
+            try {
+                const ref = getAccountDocRef(currentAccount.usernameLower);
+                await setDoc(ref, {
+                    data: userData,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                showToast("Erreur de sauvegarde cloud : " + formatCloudError(err));
+            }
+        }
+
+        function subscribeToAccount(usernameLower) {
+            if (unsubscribeAccountSnap) {
+                unsubscribeAccountSnap();
+                unsubscribeAccountSnap = null;
+            }
+            if (!fbDb || !fbAuth?.currentUser) return;
+            const ref = getAccountDocRef(usernameLower);
+            unsubscribeAccountSnap = onSnapshot(ref, (snap) => {
+                if (!snap.exists()) return;
+                const docData = snap.data();
+                if (docData && docData.data) {
+                    isApplyingRemoteUpdate = true;
+                    userData = normalizeUserData(docData.data);
+                    applyTheme(userData.preferences.theme || 'dark');
+                    renderHome();
+                    updateAuthUI();
+                    isApplyingRemoteUpdate = false;
+                }
+            }, (err) => {
+                setCloudStatusUI('err', formatCloudError(err));
+            });
+        }
+
+        function calculateStreak() {
+            const days = userData.completedDays || {};
+            let streak = 0;
+            const todayKey = getTodayKey();
+            let offset = days[todayKey] ? 0 : -1;
+            while (true) {
+                const k = getDateKeyOffset(offset);
+                if (days[k]) {
+                    streak++;
+                    offset--;
+                } else {
+                    break;
+                }
+            }
+            return streak;
+        }
+
+        // =========================================================================
+        // 4. RÉFÉRENCES DOM
+        // =========================================================================
+
+        const els = {
+            // Vues
+            viewHome: document.getElementById('view-home'),
+            viewQuiz: document.getElementById('view-quiz'),
+            viewSummary: document.getElementById('view-summary'),
+            // Header
+            btnHomeLogo: document.getElementById('btn-home-logo'),
+            streakCount: document.getElementById('streak-count'),
+            btnOpenAuth: document.getElementById('btn-open-auth'),
+            authBtnDot: document.getElementById('auth-btn-dot'),
+            authBtnIcon: document.getElementById('auth-btn-icon'),
+            authBtnLabel: document.getElementById('auth-btn-label'),
+            btnOpenStats: document.getElementById('btn-open-stats'),
+            btnToggleTheme: document.getElementById('btn-toggle-theme'),
+            // Sync Banner
+            syncBanner: document.getElementById('sync-banner'),
+            syncBannerTitle: document.getElementById('sync-banner-title'),
+            syncBannerSub: document.getElementById('sync-banner-sub'),
+            syncBannerActions: document.getElementById('sync-banner-actions'),
+            btnBannerLogin: document.getElementById('btn-banner-login'),
+            btnBannerRegister: document.getElementById('btn-banner-register'),
+            // Home
+            trackBtns: document.querySelectorAll('.track-btn'),
+            lenBtns: document.querySelectorAll('.len-btn'),
+            dailyDateLabel: document.getElementById('daily-date-label'),
+            heroTrackBadge: document.getElementById('hero-track-badge'),
+            heroBankSize: document.getElementById('hero-bank-size'),
+            heroCycleDays: document.getElementById('hero-cycle-days'),
+            seenProgressBadge: document.getElementById('seen-progress-badge'),
+            countdownTimer: document.getElementById('countdown-timer'),
+            dailyStatusPill: document.getElementById('daily-status-pill'),
+            btnStartDaily: document.getElementById('btn-start-daily'),
+            btnStartDailyText: document.getElementById('btn-start-daily-text'),
+            btnReviewToday: document.getElementById('btn-review-today'),
+            btnStartEnseirbExam: document.getElementById('btn-start-enseirb-exam'),
+            btnStartToeicExam: document.getElementById('btn-start-toeic-exam'),
+            bankSizeLabel: document.getElementById('bank-size-label'),
+            btnStartRandom: document.getElementById('btn-start-random'),
+            categorySelect: document.getElementById('category-select'),
+            btnStartCategory: document.getElementById('btn-start-category'),
+            toggleAutoTranslation: document.getElementById('toggle-auto-translation'),
+            labelAutoTranslation: document.getElementById('label-auto-translation'),
+            toggleToeicTimer: document.getElementById('toggle-toeic-timer'),
+            labelToeicTimer: document.getElementById('label-toeic-timer'),
+            weekSummaryText: document.getElementById('week-summary-text'),
+            weekGrid: document.getElementById('week-grid'),
+            // Quiz
+            btnQuitQuiz: document.getElementById('btn-quit-quiz'),
+            quizTimerBadge: document.getElementById('quiz-timer-badge'),
+            quizModeBadge: document.getElementById('quiz-mode-badge'),
+            quizLiveScore: document.getElementById('quiz-live-score'),
+            quizProgressText: document.getElementById('quiz-progress-text'),
+            quizCategoryBadge: document.getElementById('quiz-category-badge'),
+            quizProgressBar: document.getElementById('quiz-progress-bar'),
+            questionText: document.getElementById('question-text'),
+            btnToggleTranslation: document.getElementById('btn-toggle-translation'),
+            btnToggleTranslationText: document.getElementById('btn-toggle-translation-text'),
+            translationBox: document.getElementById('translation-box'),
+            questionTranslation: document.getElementById('question-translation'),
+            optionsContainer: document.getElementById('options-container'),
+            explanationPanel: document.getElementById('explanation-panel'),
+            explanationHeader: document.getElementById('explanation-header'),
+            explanationText: document.getElementById('explanation-text'),
+            btnNextQuestion: document.getElementById('btn-next-question'),
+            btnNextText: document.getElementById('btn-next-text'),
+            // Summary
+            summaryBadge: document.getElementById('summary-badge'),
+            summaryScore: document.getElementById('summary-score'),
+            summaryTotal: document.getElementById('summary-total'),
+            summaryToeicPill: document.getElementById('summary-toeic-pill'),
+            summaryLevelMsg: document.getElementById('summary-level-msg'),
+            summarySubMsg: document.getElementById('summary-sub-msg'),
+            btnSummaryHome: document.getElementById('btn-summary-home'),
+            btnSummaryRetryMistakes: document.getElementById('btn-summary-retry-mistakes'),
+            btnSummaryRandom: document.getElementById('btn-summary-random'),
+            btnCopyResult: document.getElementById('btn-copy-result'),
+            filterAll: document.getElementById('filter-all'),
+            filterMistakes: document.getElementById('filter-mistakes'),
+            summaryReviewList: document.getElementById('summary-review-list'),
+            // Modal Stats
+            modalStats: document.getElementById('modal-stats'),
+            statsStorageSubtitle: document.getElementById('stats-storage-subtitle'),
+            btnCloseStats: document.getElementById('btn-close-stats'),
+            btnCloseStatsBottom: document.getElementById('btn-close-stats-bottom'),
+            statStreak: document.getElementById('stat-streak'),
+            statQuizzes: document.getElementById('stat-quizzes'),
+            statAccuracy: document.getElementById('stat-accuracy'),
+            statSeen: document.getElementById('stat-seen'),
+            statsCategoriesList: document.getElementById('stats-categories-list'),
+            btnResetStats: document.getElementById('btn-reset-stats'),
+            // Modal Auth
+            modalAuth: document.getElementById('modal-auth'),
+            authModalTitle: document.getElementById('auth-modal-title'),
+            authModalSubtitle: document.getElementById('auth-modal-subtitle'),
+            btnCloseAuth: document.getElementById('btn-close-auth'),
+            btnCloseAuthBottom: document.getElementById('btn-close-auth-bottom'),
+            authCloudStatus: document.getElementById('auth-cloud-status'),
+            authCloudDot: document.getElementById('auth-cloud-dot'),
+            authCloudText: document.getElementById('auth-cloud-text'),
+            authLoggedOutView: document.getElementById('auth-logged-out-view'),
+            authLoggedInView: document.getElementById('auth-logged-in-view'),
+            tabLogin: document.getElementById('tab-login'),
+            tabRegister: document.getElementById('tab-register'),
+            authFeedback: document.getElementById('auth-feedback'),
+            authForm: document.getElementById('auth-form'),
+            authUsername: document.getElementById('auth-username'),
+            authPassword: document.getElementById('auth-password'),
+            btnTogglePwd: document.getElementById('btn-toggle-pwd'),
+            authConfirmGroup: document.getElementById('auth-confirm-group'),
+            authPasswordConfirm: document.getElementById('auth-password-confirm'),
+            authMergeNote: document.getElementById('auth-merge-note'),
+            btnAuthSubmit: document.getElementById('btn-auth-submit'),
+            btnAuthSubmitText: document.getElementById('btn-auth-submit-text'),
+            profileAvatar: document.getElementById('profile-avatar'),
+            profileUsername: document.getElementById('profile-username'),
+            profileStreak: document.getElementById('profile-streak'),
+            profileQuizzes: document.getElementById('profile-quizzes'),
+            btnToggleChangePwd: document.getElementById('btn-toggle-change-pwd'),
+            changePwdForm: document.getElementById('change-pwd-form'),
+            changePwdFeedback: document.getElementById('change-pwd-feedback'),
+            currentPassword: document.getElementById('current-password'),
+            newPassword: document.getElementById('new-password'),
+            btnLogout: document.getElementById('btn-logout'),
+            // Toast
+            toast: document.getElementById('toast'),
+            toastContent: document.getElementById('toast-content')
+        };
+
+        // =========================================================================
+        // 5. NAVIGATION, THÈME ET TOAST
+        // =========================================================================
+
+        let toastTimer = null;
+        function showToast(message) {
+            els.toastContent.textContent = message;
+            els.toast.classList.remove('opacity-0', 'translate-y-4');
+            els.toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                els.toast.classList.add('opacity-0', 'translate-y-4');
+                els.toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function showView(viewName) {
+            els.viewHome.classList.add('hidden');
+            els.viewQuiz.classList.add('hidden');
+            els.viewSummary.classList.add('hidden');
+            if (viewName === 'home') {
+                stopQuizTimer();
+                els.viewHome.classList.remove('hidden');
+                renderHome();
+            } else if (viewName === 'quiz') {
+                els.viewQuiz.classList.remove('hidden');
+            } else if (viewName === 'summary') {
+                stopQuizTimer();
+                els.viewSummary.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 6. RENDU DE L'ACCUEIL & COMPTE À REBOURS
+        // =========================================================================
+
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+            const diff = Math.max(0, Math.floor((tomorrow - now) / 1000));
+            const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+            const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+            const s = String(diff % 60).padStart(2, '0');
+            els.countdownTimer.textContent = `${h}:${m}:${s}`;
+        }
+
+        function renderHome() {
+            const prefs = userData.preferences;
+            const track = prefs.track || 'all';
+            const pool = getPoolForTrack(track);
+            const todayKey = getTodayKey();
+            const streak = calculateStreak();
+
+            // Streak header
+            els.streakCount.textContent = String(streak);
+
+            // Date du jour formatée
+            const dateStr = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+            els.dailyDateLabel.textContent = `Défi du ${dateStr}`;
+            els.heroTrackBadge.textContent = getTrackLabel(track);
+
+            // Compteurs banque
+            const formattedTotal = pool.length.toLocaleString('fr-FR');
+            els.heroBankSize.textContent = formattedTotal;
+            els.heroCycleDays.textContent = String(Math.floor(pool.length / 10));
+            els.bankSizeLabel.textContent = formattedTotal;
+
+            const seenSet = new Set(userData.seenIds || []);
+            const seenInTrack = pool.filter(q => seenSet.has(q.id)).length;
+            els.seenProgressBadge.textContent = `${seenInTrack.toLocaleString('fr-FR')} / ${formattedTotal} vues`;
+
+            // Sélecteur de track actif
+            els.trackBtns.forEach(btn => {
+                const isActive = btn.dataset.track === track;
+                btn.className = isActive
+                    ? 'track-btn px-3 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+                    : 'track-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            });
+
+            // Sélecteur de longueur de série
+            const sLen = prefs.seriesLength || 10;
+            els.lenBtns.forEach(btn => {
+                const isActive = Number(btn.dataset.length) === sLen;
+                btn.className = isActive
+                    ? 'len-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+                    : 'len-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            });
+            els.btnStartRandom.textContent = `Générer une série inédite (${sLen} questions)`;
+
+            // Statut du quiz du jour
+            const todayRecord = userData.completedDays[todayKey];
+            if (todayRecord) {
+                els.dailyStatusPill.textContent = `Complété · ${todayRecord.score}/${todayRecord.total}`;
+                els.dailyStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25';
+                els.btnStartDailyText.textContent = 'Refaire le quiz du jour';
+                els.btnReviewToday.classList.remove('hidden');
+            } else {
+                els.dailyStatusPill.textContent = "À compléter aujourd'hui";
+                els.dailyStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/20';
+                els.btnStartDailyText.textContent = 'Lancer le quiz du jour (10 questions)';
+                els.btnReviewToday.classList.add('hidden');
+            }
+
+            // Remplir le menu des catégories selon le track
+            const categories = [...new Set(pool.map(q => q.category))];
+            const prevCat = els.categorySelect.value;
+            els.categorySelect.innerHTML = '';
+            categories.forEach(cat => {
+                const count = pool.filter(q => q.category === cat).length;
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = `${cat} (${count} questions)`;
+                els.categorySelect.appendChild(opt);
+            });
+            if (categories.includes(prevCat)) {
+                els.categorySelect.value = prevCat;
+            }
+
+            // Toggles préférences
+            els.toggleAutoTranslation.checked = Boolean(prefs.autoTranslation);
+            els.labelAutoTranslation.textContent = prefs.autoTranslation ? 'Toujours visible' : 'Après réponse';
+            els.toggleToeicTimer.checked = Boolean(prefs.toeicTimer);
+            els.labelToeicTimer.textContent = prefs.toeicTimer ? 'Activé (30s)' : 'Désactivé';
+
+            // Calendrier 7 derniers jours
+            renderWeekGrid();
+        }
+
+        function renderWeekGrid() {
+            const days = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+            let completedCount = 0;
+            els.weekGrid.innerHTML = '';
+
+            for (let offset = -6; offset <= 0; offset++) {
+                const d = new Date();
+                d.setDate(d.getDate() + offset);
+                const key = getDateKeyOffset(offset);
+                const rec = userData.completedDays[key];
+                const isToday = offset === 0;
+                if (rec) completedCount++;
+
+                const cell = document.createElement('div');
+                cell.className = `rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center gap-1 border text-center transition-all ${
+                    rec
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                        : isToday
+                            ? 'bg-slate-100 dark:bg-slate-800 border-slate-400 dark:border-slate-500 text-slate-900 dark:text-white'
+                            : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200/70 dark:border-slate-800 text-slate-400 dark:text-slate-500'
+                }`;
+                cell.innerHTML = `
+                    <span class="text-[10px] font-bold uppercase">${days[d.getDay()]}</span>
+                    <span class="text-sm font-extrabold">${d.getDate()}</span>
+                    <span class="text-[11px] font-bold">${rec ? `${rec.score}/${rec.total}` : (isToday ? '•' : '—')}</span>
+                `;
+                els.weekGrid.appendChild(cell);
+            }
+            els.weekSummaryText.textContent = `${completedCount} / 7 jours complétés`;
+        }
+
+        // =========================================================================
+        // 7. MOTEUR DU QUIZ, CHRONOMÈTRES ET BILAN
+        // =========================================================================
+
+        function stopQuizTimer() {
+            if (quizState.timerInterval) {
+                clearInterval(quizState.timerInterval);
+                quizState.timerInterval = null;
+            }
+        }
+
+        function formatTimer(seconds) {
+            const s = Math.max(0, seconds);
+            const m = String(Math.floor(s / 60)).padStart(2, '0');
+            const sec = String(s % 60).padStart(2, '0');
+            return `${m}:${sec}`;
+        }
+
+        function updateTimerDisplay(seconds, isWarning) {
+            els.quizTimerBadge.classList.remove('hidden');
+            els.quizTimerBadge.textContent = `⏱ ${formatTimer(seconds)}`;
+            els.quizTimerBadge.className = isWarning
+                ? 'text-xs font-mono font-bold px-3 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30 animate-pulse'
+                : 'text-xs font-mono font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700';
+        }
+
+        function startGlobalExamTimer(totalSeconds) {
+            stopQuizTimer();
+            quizState.globalSecondsLeft = totalSeconds;
+            updateTimerDisplay(quizState.globalSecondsLeft, false);
+            quizState.timerInterval = setInterval(() => {
+                quizState.globalSecondsLeft--;
+                updateTimerDisplay(quizState.globalSecondsLeft, quizState.globalSecondsLeft <= 60);
+                if (quizState.globalSecondsLeft <= 0) {
+                    stopQuizTimer();
+                    showToast("Temps écoulé ! Calcul de ton score...");
+                    // Marque les questions restantes comme non répondues
+                    for (let i = quizState.currentIndex; i < quizState.questions.length; i++) {
+                        if (!quizState.review[i]) {
+                            quizState.review[i] = {
+                                question: quizState.questions[i],
+                                selectedIndex: -1,
+                                isCorrect: false
+                            };
+                        }
+                    }
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function startPerQuestionTimer() {
+            stopQuizTimer();
+            quizState.questionSecondsLeft = 30;
+            updateTimerDisplay(quizState.questionSecondsLeft, false);
+            quizState.timerInterval = setInterval(() => {
+                quizState.questionSecondsLeft--;
+                updateTimerDisplay(quizState.questionSecondsLeft, quizState.questionSecondsLeft <= 7);
+                if (quizState.questionSecondsLeft <= 0) {
+                    stopQuizTimer();
+                    if (!quizState.answered) {
+                        handleAnswerSelection(-1);
+                    }
+                }
+            }, 1000);
+        }
+
+        function startQuiz(mode, questions, label, trackOverride) {
+            if (!questions || questions.length === 0) {
+                showToast("Aucune question disponible pour cette sélection.");
+                return;
+            }
+            stopQuizTimer();
+            quizState = {
+                mode,
+                label,
+                track: trackOverride || userData.preferences.track || 'all',
+                questions,
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                review: [],
+                globalSecondsLeft: 0,
+                questionSecondsLeft: 0,
+                timerInterval: null
+            };
+
+            els.quizModeBadge.textContent = label;
+            els.quizTimerBadge.classList.add('hidden');
+            showView('quiz');
+
+            if (mode === 'enseirb-exam') {
+                startGlobalExamTimer(20 * 60);
+            } else if (mode === 'toeic-exam') {
+                startGlobalExamTimer(15 * 60);
+            }
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizState.questions[quizState.currentIndex];
+            const total = quizState.questions.length;
+            const num = quizState.currentIndex + 1;
+            const isExam = quizState.mode === 'enseirb-exam' || quizState.mode === 'toeic-exam';
+
+            quizState.answered = false;
+            els.quizLiveScore.textContent = `Score : ${quizState.score}`;
+            els.quizProgressText.textContent = `Question ${num} sur ${total}`;
+            els.quizCategoryBadge.textContent = q.category;
+            els.quizProgressBar.style.width = `${Math.round((num / total) * 100)}%`;
+
+            // Mise en valeur du trou ______
+            els.questionText.innerHTML = q.question.replace(
+                /______/g,
+                '<span class="inline-block min-w-[72px] border-b-2 border-slate-400 dark:border-slate-500 mx-1 text-center text-slate-400">______</span>'
+            );
+            els.questionTranslation.textContent = q.translation;
+
+            // Gestion affichage traduction (masquée avant réponse en examen blanc)
+            const showTransInitially = !isExam && Boolean(userData.preferences.autoTranslation);
+            if (showTransInitially) {
+                els.translationBox.classList.remove('hidden');
+                els.btnToggleTranslationText.textContent = 'Masquer la traduction française';
+            } else {
+                els.translationBox.classList.add('hidden');
+                els.btnToggleTranslationText.textContent = 'Afficher la traduction française';
+            }
+
+            // Cache le panneau d'explication et désactive le bouton suivant
+            els.explanationPanel.classList.add('hidden');
+            els.btnNextQuestion.disabled = true;
+            els.btnNextText.textContent = num === total ? 'Voir le bilan final' : 'Question suivante';
+
+            // Génère les 4 boutons de choix A, B, C, D
+            const letters = ['A', 'B', 'C', 'D'];
+            els.optionsContainer.innerHTML = '';
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.index = String(idx);
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-white dark:hover:bg-slate-800 transition-all flex items-center gap-3.5 group focus:outline-none';
+                btn.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-extrabold text-xs flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-slate-100 dark:group-hover:text-slate-950 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 flex-1">${optText}</span>
+                `;
+                btn.addEventListener('click', () => handleAnswerSelection(idx));
+                els.optionsContainer.appendChild(btn);
+            });
+
+            // Démarre le chrono 30s/question si activé (hors examens blancs qui ont leur chrono global)
+            if (!isExam && userData.preferences.toeicTimer) {
+                startPerQuestionTimer();
+            }
+        }
+
+        function handleAnswerSelection(selectedIndex) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+
+            const isExam = quizState.mode === 'enseirb-exam' || quizState.mode === 'toeic-exam';
+            if (!isExam && userData.preferences.toeicTimer) {
+                stopQuizTimer();
+            }
+
+            const q = quizState.questions[quizState.currentIndex];
+            const isCorrect = selectedIndex === q.correct;
+            if (isCorrect) quizState.score++;
+
+            quizState.review[quizState.currentIndex] = {
+                question: q,
+                selectedIndex,
+                isCorrect
+            };
+
+            els.quizLiveScore.textContent = `Score : ${quizState.score}`;
+
+            // Remplit le trou dans l'énoncé avec la bonne réponse
+            els.questionText.innerHTML = q.question.replace(
+                /______/g,
+                `<span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 mx-0.5">${q.options[q.correct]}</span>`
+            );
+
+            // Colore les boutons de choix
+            const buttons = els.optionsContainer.querySelectorAll('.option-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-slate-400', 'dark:hover:border-slate-500', 'hover:bg-white', 'dark:hover:bg-slate-800');
+                const badge = btn.querySelector('.option-letter');
+
+                if (idx === q.correct) {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-500/15 flex items-center gap-3.5 animate-pulse-soft';
+                    badge.className = 'option-letter w-8 h-8 rounded-xl bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+                    badge.textContent = '✓';
+                } else if (idx === selectedIndex) {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-500/15 flex items-center gap-3.5';
+                    badge.className = 'option-letter w-8 h-8 rounded-xl bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+                    badge.textContent = '✕';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Affiche la traduction et l'explication détaillée
+            els.translationBox.classList.remove('hidden');
+            els.btnToggleTranslationText.textContent = 'Masquer la traduction française';
+
+            els.explanationPanel.classList.remove('hidden');
+            if (isCorrect) {
+                els.explanationPanel.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-500/30 bg-emerald-500/10 animate-fade-slide space-y-2';
+                els.explanationHeader.className = 'flex items-center gap-2 font-bold text-sm sm:text-base text-emerald-700 dark:text-emerald-300';
+                els.explanationHeader.textContent = '✓ Bonne réponse !';
+            } else {
+                els.explanationPanel.className = 'rounded-2xl p-4 sm:p-5 border border-rose-500/30 bg-rose-500/10 animate-fade-slide space-y-2';
+                els.explanationHeader.className = 'flex items-center gap-2 font-bold text-sm sm:text-base text-rose-700 dark:text-rose-300';
+                els.explanationHeader.textContent = selectedIndex === -1
+                    ? `⏱ Temps écoulé — Bonne réponse : ${q.options[q.correct]}`
+                    : `✕ Réponse attendue : ${q.options[q.correct]}`;
+            }
+            els.explanationText.textContent = q.explanation;
+
+            els.btnNextQuestion.disabled = false;
+        }
+
+        function goToNextQuestion() {
+            if (!quizState.answered) return;
+            if (quizState.currentIndex + 1 < quizState.questions.length) {
+                quizState.currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            stopQuizTimer();
+            const total = quizState.questions.length;
+            const score = quizState.score;
+            const pct = Math.round((score / total) * 100);
+
+            // Mise à jour des stats utilisateur
+            userData.totalQuizzes++;
+            userData.totalAnswered += total;
+            userData.totalCorrect += score;
+            if (userData.bestScore === null || pct > userData.bestScore) {
+                userData.bestScore = pct;
+            }
+
+            const seenSet = new Set(userData.seenIds || []);
+            quizState.review.forEach(item => {
+                if (!item || !item.question) return;
+                seenSet.add(item.question.id);
+                const cat = item.question.category;
+                if (!userData.categoryStats[cat]) {
+                    userData.categoryStats[cat] = { correct: 0, total: 0 };
+                }
+                userData.categoryStats[cat].total++;
+                if (item.isCorrect) userData.categoryStats[cat].correct++;
+            });
+            userData.seenIds = Array.from(seenSet);
+
+            // Enregistrement du défi quotidien
+            if (quizState.mode === 'daily') {
+                const todayKey = getTodayKey();
+                userData.completedDays[todayKey] = {
+                    score,
+                    total,
+                    track: quizState.track,
+                    review: quizState.review
+                };
+            }
+
+            saveUserData();
+            els.streakCount.textContent = String(calculateStreak());
+            renderSummary(quizState.label, score, total, quizState.review, quizState.mode);
+            showView('summary');
+        }
+
+        function renderSummary(label, score, total, review, mode) {
+            const pct = Math.round((score / total) * 100);
+            const toeicReading = Math.min(495, Math.max(5, Math.round((pct / 100) * 495 / 5) * 5));
+            const toeicTotal = Math.min(990, toeicReading * 2);
+            const noteSur20 = ((score / total) * 20).toFixed(1).replace('.0', '');
+
+            els.summaryBadge.textContent = label;
+            els.summaryScore.textContent = String(score);
+            els.summaryTotal.textContent = String(total);
+
+            if (mode === 'enseirb-exam') {
+                const cefr = pct >= 85 ? 'C1' : pct >= 70 ? 'B2+' : pct >= 55 ? 'B2' : 'B1';
+                els.summaryToeicPill.textContent = `Note estimée ENSEIRB : ${noteSur20} / 20 · Niveau ${cefr} (Équiv. TOEIC ~${toeicTotal}/990)`;
+            } else {
+                els.summaryToeicPill.textContent = `Estimation TOEIC Reading : ${toeicReading} / 495 · Équiv. ${toeicTotal} / 990`;
+            }
+
+            if (pct >= 85) {
+                els.summaryLevelMsg.textContent = 'Excellent niveau C1 — Prêt pour l’examen !';
+                els.summarySubMsg.textContent = 'Tu maîtrises très bien les pièges grammaticaux et lexicaux. Maintiens ce rythme quotidien.';
+            } else if (pct >= 70) {
+                els.summaryLevelMsg.textContent = 'Très bon niveau B2+ !';
+                els.summarySubMsg.textContent = 'Tu es dans la zone cible pour l’ENSEIRB-MATMECA et un score TOEIC > 785. Revois tes quelques erreurs ci-dessous.';
+            } else if (pct >= 50) {
+                els.summaryLevelMsg.textContent = 'Niveau B2 en progression';
+                els.summarySubMsg.textContent = 'Bonne base ! Refais tes erreurs ci-dessous pour ancrer les automatismes clés.';
+            } else {
+                els.summaryLevelMsg.textContent = 'Entraînement utile — continue !';
+                els.summarySubMsg.textContent = 'Prends le temps de lire chaque règle ci-dessous, puis relance le mode « Refaire mes erreurs ».';
+            }
+
+            const mistakes = review.filter(r => !r.isCorrect);
+            if (mistakes.length > 0) {
+                els.btnSummaryRetryMistakes.classList.remove('hidden');
+                els.btnSummaryRetryMistakes.textContent = `Refaire mes erreurs (${mistakes.length})`;
+            } else {
+                els.btnSummaryRetryMistakes.classList.add('hidden');
+            }
+
+            quizState.review = review;
+            renderSummaryList('all');
+        }
+
+        function renderSummaryList(filterMode) {
+            const items = filterMode === 'mistakes'
+                ? quizState.review.filter(r => !r.isCorrect)
+                : quizState.review;
+
+            // Style des boutons filtres
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all';
+            const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+            els.filterAll.className = filterMode === 'all' ? activeCls : inactiveCls;
+            els.filterMistakes.className = filterMode === 'mistakes' ? activeCls : inactiveCls;
+
+            els.summaryReviewList.innerHTML = '';
+            if (items.length === 0) {
+                els.summaryReviewList.innerHTML = `
+                    <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-6 text-center text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                        Aucune erreur sur cette série — sans faute ! 🎉
+                    </div>`;
+                return;
+            }
+
+            items.forEach((item, idx) => {
+                const q = item.question;
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-4 sm:p-5 border bg-white dark:bg-slate-900 space-y-2.5 ${
+                    item.isCorrect ? 'border-slate-200 dark:border-slate-800' : 'border-rose-500/35 dark:border-rose-500/30'
+                }`;
+                const userAnsText = item.selectedIndex >= 0 ? q.options[item.selectedIndex] : 'Temps écoulé / Non répondu';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${q.category}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                            item.isCorrect
+                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                        }">
+                            ${item.isCorrect ? '✓ Correct' : '✕ À revoir'}
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        ${q.question.replace(/______/g, `<span class="underline decoration-emerald-500 decoration-2 underline-offset-4 text-emerald-600 dark:text-emerald-400">${q.options[q.correct]}</span>`)}
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 italic">FR : ${q.translation}</p>
+                    ${!item.isCorrect ? `<p class="text-xs font-semibold text-rose-600 dark:text-rose-400">Ta réponse : ${userAnsText} · Bonne réponse : ${q.options[q.correct]}</p>` : ''}
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <span class="font-bold text-slate-900 dark:text-white">Pourquoi : </span>${q.explanation}
+                    </div>
+                `;
+                els.summaryReviewList.appendChild(card);
+            });
+        }
+
+        function copyScoreToClipboard() {
+            const total = quizState.questions.length || 10;
+            const score = quizState.score;
+            const streak = calculateStreak();
+            const text = `TOEIC & English Daily Prep (${quizState.label}) : ${score}/${total} 🔥 Série : ${streak}j`;
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Score copié dans le presse-papiers !');
+            } catch (_) {
+                showToast('Impossible de copier automatiquement.');
+            }
+        }
+
+        // =========================================================================
+        // 8. MODAL STATISTIQUES
+        // =========================================================================
+
+        function openStatsModal() {
+            resetConfirmArmed = false;
+            els.btnResetStats.textContent = 'Réinitialiser ma progression';
+
+            const streak = calculateStreak();
+            const accuracy = userData.totalAnswered > 0
+                ? Math.round((userData.totalCorrect / userData.totalAnswered) * 100)
+                : 0;
+
+            els.statStreak.textContent = String(streak);
+            els.statQuizzes.textContent = String(userData.totalQuizzes);
+            els.statAccuracy.textContent = `${accuracy}%`;
+            els.statSeen.textContent = String((userData.seenIds || []).length);
+
+            els.statsStorageSubtitle.textContent = currentAccount
+                ? `Compte @${currentAccount.username} · Sauvegarde automatique cloud active`
+                : 'Mode invité · Connecte-toi pour synchroniser sur tous tes appareils';
+
+            els.statsCategoriesList.innerHTML = '';
+            const entries = Object.entries(userData.categoryStats || {});
+            if (entries.length === 0) {
+                els.statsCategoriesList.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">Termine ton premier quiz pour voir ta maîtrise par thème.</p>';
+            } else {
+                entries
+                    .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+                    .forEach(([cat, st]) => {
+                        const pct = Math.round((st.correct / st.total) * 100);
+                        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-rose-500';
+                        const row = document.createElement('div');
+                        row.className = 'space-y-1';
+                        row.innerHTML = `
+                            <div class="flex items-center justify-between text-xs font-semibold">
+                                <span class="text-slate-700 dark:text-slate-200">${cat}</span>
+                                <span class="text-slate-500 dark:text-slate-400">${pct}% (${st.correct}/${st.total})</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full rounded-full ${barColor}" style="width: ${pct}%"></div>
+                            </div>
+                        `;
+                        els.statsCategoriesList.appendChild(row);
+                    });
+            }
+
+            els.modalStats.classList.remove('hidden');
+        }
+
+        function closeStatsModal() {
+            els.modalStats.classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 9. MODAL COMPTE (INSCRIPTION / CONNEXION / PROFIL)
+        // =========================================================================
+
+        function updateAuthUI() {
+            const streak = calculateStreak();
+            if (currentAccount) {
+                els.authBtnLabel.textContent = `@${currentAccount.username}`;
+                els.authBtnDot.classList.remove('hidden');
+                els.authBtnIcon.classList.add('hidden');
+
+                els.syncBannerTitle.textContent = `Connecté en tant que @${currentAccount.username}`;
+                els.syncBannerSub.textContent = 'Sauvegarde automatique cloud active : ta win streak et tes stats sont synchronisées sur tous tes appareils.';
+                els.syncBannerActions.innerHTML = `
+                    <button id="btn-banner-profile" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors">
+                        Mon compte
+                    </button>
+                `;
+                document.getElementById('btn-banner-profile')?.addEventListener('click', () => openAuthModal('profile'));
+
+                els.profileAvatar.textContent = currentAccount.username.slice(0, 2).toUpperCase();
+                els.profileUsername.textContent = `@${currentAccount.username}`;
+                els.profileStreak.textContent = `${streak} j`;
+                els.profileQuizzes.textContent = String(userData.totalQuizzes);
+            } else {
+                els.authBtnLabel.textContent = 'Connexion';
+                els.authBtnDot.classList.add('hidden');
+                els.authBtnIcon.classList.remove('hidden');
+
+                els.syncBannerTitle.textContent = 'Garde ta win streak sur tous tes appareils';
+                els.syncBannerSub.textContent = 'Crée un compte en quelques secondes (pseudo + mot de passe) pour synchroniser ta progression automatiquement.';
+                els.syncBannerActions.innerHTML = `
+                    <button id="btn-banner-login" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors">
+                        Connexion
+                    </button>
+                    <button id="btn-banner-register" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 text-xs font-bold transition-colors">
+                        Inscription
+                    </button>
+                `;
+                document.getElementById('btn-banner-login')?.addEventListener('click', () => openAuthModal('login'));
+                document.getElementById('btn-banner-register')?.addEventListener('click', () => openAuthModal('register'));
+            }
+        }
+
+        function setAuthFeedback(message, isError = true) {
+            if (!message) {
+                els.authFeedback.classList.add('hidden');
+                return;
+            }
+            els.authFeedback.classList.remove('hidden');
+            els.authFeedback.textContent = message;
+            els.authFeedback.className = isError
+                ? 'rounded-xl px-3.5 py-2.5 text-xs font-semibold border bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300'
+                : 'rounded-xl px-3.5 py-2.5 text-xs font-semibold border bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300';
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            setAuthFeedback('');
+            const activeCls = 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all';
+            const inactiveCls = 'py-2 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+
+            if (mode === 'register') {
+                els.tabRegister.className = activeCls;
+                els.tabLogin.className = inactiveCls;
+                els.authConfirmGroup.classList.remove('hidden');
+                els.authPasswordConfirm.required = true;
+                els.btnAuthSubmitText.textContent = 'Créer mon compte';
+                if (userData.totalQuizzes > 0) {
+                    els.authMergeNote.classList.remove('hidden');
+                } else {
+                    els.authMergeNote.classList.add('hidden');
+                }
+            } else {
+                els.tabLogin.className = activeCls;
+                els.tabRegister.className = inactiveCls;
+                els.authConfirmGroup.classList.add('hidden');
+                els.authPasswordConfirm.required = false;
+                els.authMergeNote.classList.add('hidden');
+                els.btnAuthSubmitText.textContent = 'Se connecter';
+            }
+        }
+
+        function openAuthModal(initialMode = 'login') {
+            setAuthFeedback('');
+            els.changePwdFeedback.classList.add('hidden');
+            els.changePwdForm.classList.add('hidden');
+
+            if (currentAccount) {
+                els.authLoggedOutView.classList.add('hidden');
+                els.authLoggedInView.classList.remove('hidden');
+                updateAuthUI();
+            } else {
+                els.authLoggedInView.classList.add('hidden');
+                els.authLoggedOutView.classList.remove('hidden');
+                switchAuthTab(initialMode === 'register' ? 'register' : 'login');
+            }
+
+            els.modalAuth.classList.remove('hidden');
+            ensureCloudReady();
+        }
+
+        function closeAuthModal() {
+            els.modalAuth.classList.add('hidden');
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            setAuthFeedback('');
+
+            const usernameRaw = els.authUsername.value.trim();
+            const usernameLower = usernameRaw.toLowerCase();
+            const password = els.authPassword.value;
+
+            if (!/^[a-zA-Z0-9_-]{3,20}$/.test(usernameRaw)) {
+                setAuthFeedback("Le nom d'utilisateur doit contenir 3 à 20 caractères (lettres, chiffres, _ ou -).");
+                return;
+            }
+            if (password.length < 4) {
+                setAuthFeedback("Le mot de passe doit contenir au moins 4 caractères.");
+                return;
+            }
+            if (authMode === 'register' && password !== els.authPasswordConfirm.value) {
+                setAuthFeedback("Les deux mots de passe ne correspondent pas.");
+                return;
+            }
+
+            els.btnAuthSubmit.disabled = true;
+            els.btnAuthSubmitText.textContent = authMode === 'register' ? 'Création en cours...' : 'Connexion en cours...';
+
+            try {
+                const ready = await ensureCloudReady();
+                if (!ready || !fbDb || !fbAuth?.currentUser) {
+                    setAuthFeedback("Le serveur de synchronisation n'est pas joignable pour le moment.");
+                    return;
+                }
+
+                const ref = getAccountDocRef(usernameLower);
+                const snap = await getDoc(ref);
+
+                if (authMode === 'register') {
+                    if (snap.exists()) {
+                        setAuthFeedback("Ce nom d'utilisateur est déjà pris. Choisis-en un autre ou connecte-toi.");
+                        return;
+                    }
+                    const salt = generateSalt();
+                    const passwordHash = await hashPassword(password, salt);
+                    await setDoc(ref, {
+                        username: usernameRaw,
+                        usernameLower,
+                        salt,
+                        passwordHash,
+                        data: userData,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    });
+
+                    currentAccount = { username: usernameRaw, usernameLower };
+                    subscribeToAccount(usernameLower);
+                    updateAuthUI();
+                    els.authForm.reset();
+                    closeAuthModal();
+                    showToast(`Compte @${usernameRaw} créé et synchronisé !`);
+                } else {
+                    if (!snap.exists()) {
+                        setAuthFeedback("Aucun compte trouvé avec ce nom d'utilisateur.");
+                        return;
+                    }
+                    const acc = snap.data();
+                    const checkHash = await hashPassword(password, acc.salt || '');
+                    if (checkHash !== acc.passwordHash) {
+                        setAuthFeedback("Mot de passe incorrect.");
+                        return;
+                    }
+
+                    currentAccount = { username: acc.username || usernameRaw, usernameLower };
+                    isApplyingRemoteUpdate = true;
+                    userData = normalizeUserData(acc.data);
+                    applyTheme(userData.preferences.theme || 'dark');
+                    renderHome();
+                    isApplyingRemoteUpdate = false;
+
+                    subscribeToAccount(usernameLower);
+                    updateAuthUI();
+                    els.authForm.reset();
+                    closeAuthModal();
+                    showToast(`Ravi de te revoir, @${currentAccount.username} !`);
+                }
+            } catch (err) {
+                setAuthFeedback(formatCloudError(err));
+            } finally {
+                els.btnAuthSubmit.disabled = false;
+                els.btnAuthSubmitText.textContent = authMode === 'register' ? 'Créer mon compte' : 'Se connecter';
+            }
+        }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            if (!currentAccount) return;
+
+            const curPwd = els.currentPassword.value;
+            const newPwd = els.newPassword.value;
+            if (newPwd.length < 4) {
+                els.changePwdFeedback.classList.remove('hidden');
+                els.changePwdFeedback.className = 'rounded-xl px-3 py-2 text-xs font-semibold border bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300';
+                els.changePwdFeedback.textContent = 'Le nouveau mot de passe doit contenir au moins 4 caractères.';
+                return;
+            }
+
+            try {
+                const ready = await ensureCloudReady();
+                if (!ready) throw new Error('Serveur de synchronisation indisponible.');
+                const ref = getAccountDocRef(currentAccount.usernameLower);
+                const snap = await getDoc(ref);
+                if (!snap.exists()) throw new Error('Compte introuvable.');
+                const acc = snap.data();
+                const curHash = await hashPassword(curPwd, acc.salt || '');
+                if (curHash !== acc.passwordHash) {
+                    els.changePwdFeedback.classList.remove('hidden');
+                    els.changePwdFeedback.className = 'rounded-xl px-3 py-2 text-xs font-semibold border bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300';
+                    els.changePwdFeedback.textContent = 'Mot de passe actuel incorrect.';
+                    return;
+                }
+                const newSalt = generateSalt();
+                const newHash = await hashPassword(newPwd, newSalt);
+                await setDoc(ref, { salt: newSalt, passwordHash: newHash, updatedAt: Date.now() }, { merge: true });
+                els.changePwdForm.reset();
+                els.changePwdFeedback.classList.remove('hidden');
+                els.changePwdFeedback.className = 'rounded-xl px-3 py-2 text-xs font-semibold border bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300';
+                els.changePwdFeedback.textContent = 'Mot de passe mis à jour avec succès !';
+            } catch (err) {
+                els.changePwdFeedback.classList.remove('hidden');
+                els.changePwdFeedback.className = 'rounded-xl px-3 py-2 text-xs font-semibold border bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300';
+                els.changePwdFeedback.textContent = formatCloudError(err);
+            }
+        }
+
+        function handleLogout() {
+            if (unsubscribeAccountSnap) {
+                unsubscribeAccountSnap();
+                unsubscribeAccountSnap = null;
+            }
+            currentAccount = null;
+            userData = getDefaultUserData();
+            updateAuthUI();
+            renderHome();
+            closeAuthModal();
+            showToast('Tu as été déconnecté.');
+        }
+
+        // =========================================================================
+        // 10. BRANCHEMENT DE TOUS LES ÉVÉNEMENTS UTILISATEUR
+        // =========================================================================
+
+        function bindEvents() {
+            // Navigation & Header
+            els.btnHomeLogo.addEventListener('click', () => showView('home'));
+            els.btnOpenStats.addEventListener('click', openStatsModal);
+            els.btnCloseStats.addEventListener('click', closeStatsModal);
+            els.btnCloseStatsBottom.addEventListener('click', closeStatsModal);
+            els.modalStats.addEventListener('click', (e) => {
+                if (e.target === els.modalStats) closeStatsModal();
+            });
+
+            els.btnOpenAuth.addEventListener('click', () => openAuthModal(currentAccount ? 'profile' : 'login'));
+            els.btnBannerLogin.addEventListener('click', () => openAuthModal('login'));
+            els.btnBannerRegister.addEventListener('click', () => openAuthModal('register'));
+            els.btnCloseAuth.addEventListener('click', closeAuthModal);
+            els.btnCloseAuthBottom.addEventListener('click', closeAuthModal);
+            els.modalAuth.addEventListener('click', (e) => {
+                if (e.target === els.modalAuth) closeAuthModal();
+            });
+
+            // Thème sombre / clair
+            els.btnToggleTheme.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const nextTheme = isDark ? 'light' : 'dark';
+                userData.preferences.theme = nextTheme;
+                applyTheme(nextTheme);
+                saveUserData();
+            });
+
+            // Sélecteur d'objectif (Complet / 100% TOEIC / ENSEIRB)
+            els.trackBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    userData.preferences.track = btn.dataset.track;
+                    renderHome();
+                    saveUserData();
+                });
+            });
+
+            // Sélecteur de longueur de série libre (10 / 20 / 30)
+            els.lenBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    userData.preferences.seriesLength = Number(btn.dataset.length);
+                    renderHome();
+                    saveUserData();
+                });
+            });
+
+            // Paramètres toggles
+            els.toggleAutoTranslation.addEventListener('change', () => {
+                userData.preferences.autoTranslation = els.toggleAutoTranslation.checked;
+                els.labelAutoTranslation.textContent = userData.preferences.autoTranslation ? 'Toujours visible' : 'Après réponse';
+                saveUserData();
+            });
+
+            els.toggleToeicTimer.addEventListener('change', () => {
+                userData.preferences.toeicTimer = els.toggleToeicTimer.checked;
+                els.labelToeicTimer.textContent = userData.preferences.toeicTimer ? 'Activé (30s)' : 'Désactivé';
+                saveUserData();
+            });
+
+            // Boutons de lancement des quiz & examens blancs
+            els.btnStartDaily.addEventListener('click', () => {
+                const track = userData.preferences.track || 'all';
+                const qs = getDailyQuestions(getTodayKey(), track);
+                startQuiz('daily', qs, `Défi du jour · ${getTrackLabel(track)}`, track);
+            });
+
+            els.btnReviewToday.addEventListener('click', () => {
+                const rec = userData.completedDays[getTodayKey()];
+                if (rec && Array.isArray(rec.review)) {
+                    quizState.questions = rec.review.map(r => r.question);
+                    quizState.score = rec.score;
+                    quizState.label = `Défi du jour · ${getTrackLabel(rec.track || 'all')}`;
+                    renderSummary(quizState.label, rec.score, rec.total, rec.review, 'daily');
+                    showView('summary');
+                }
+            });
+
+            els.btnStartEnseirbExam.addEventListener('click', () => {
+                const qs = getBalancedExamQuestions('tech', 40, userData.seenIds);
+                startQuiz('enseirb-exam', qs, 'Examen Blanc ENSEIRB-MATMECA', 'tech');
+            });
+
+            els.btnStartToeicExam.addEventListener('click', () => {
+                const qs = getBalancedExamQuestions('toeic', 30, userData.seenIds);
+                startQuiz('toeic-exam', qs, 'Simulation TOEIC Part 5', 'toeic');
+            });
+
+            els.btnStartRandom.addEventListener('click', () => {
+                const track = userData.preferences.track || 'all';
+                const len = userData.preferences.seriesLength || 10;
+                const qs = getRandomQuestions(len, track, userData.seenIds);
+                startQuiz('random', qs, `Série Aléatoire (${len}q)`, track);
+            });
+
+            els.btnStartCategory.addEventListener('click', () => {
+                const track = userData.preferences.track || 'all';
+                const cat = els.categorySelect.value;
+                const qs = getCategoryQuestions(cat, 10, track, userData.seenIds);
+                startQuiz('category', qs, cat, track);
+            });
+
+            // Contrôles pendant le quiz
+            els.btnQuitQuiz.addEventListener('click', () => showView('home'));
+            els.btnNextQuestion.addEventListener('click', goToNextQuestion);
+            els.btnToggleTranslation.addEventListener('click', () => {
+                const hidden = els.translationBox.classList.toggle('hidden');
+                els.btnToggleTranslationText.textContent = hidden
+                    ? 'Afficher la traduction française'
+                    : 'Masquer la traduction française';
+            });
+
+            // Contrôles du bilan
+            els.btnSummaryHome.addEventListener('click', () => showView('home'));
+            els.btnSummaryRandom.addEventListener('click', () => {
+                const track = userData.preferences.track || 'all';
+                const len = userData.preferences.seriesLength || 10;
+                const qs = getRandomQuestions(len, track, userData.seenIds);
+                startQuiz('random', qs, `Série Aléatoire (${len}q)`, track);
+            });
+            els.btnSummaryRetryMistakes.addEventListener('click', () => {
+                const mistakes = quizState.review.filter(r => !r.isCorrect).map(r => r.question);
+                if (mistakes.length > 0) {
+                    const shuffled = mistakes.map((q, i) => shuffleQuestionOptions(q, Date.now() + i * 11));
+                    startQuiz('mistakes', shuffled, 'Révision des erreurs', quizState.track);
+                }
+            });
+            els.btnCopyResult.addEventListener('click', copyScoreToClipboard);
+            els.filterAll.addEventListener('click', () => renderSummaryList('all'));
+            els.filterMistakes.addEventListener('click', () => renderSummaryList('mistakes'));
+
+            // Réinitialisation des stats (double-clic sécurisé sans confirm())
+            els.btnResetStats.addEventListener('click', () => {
+                if (!resetConfirmArmed) {
+                    resetConfirmArmed = true;
+                    els.btnResetStats.textContent = 'Cliquer à nouveau pour confirmer';
+                    return;
+                }
+                const savedPrefs = { ...userData.preferences };
+                userData = getDefaultUserData();
+                userData.preferences = savedPrefs;
+                saveUserData();
+                closeStatsModal();
+                renderHome();
+                updateAuthUI();
+                showToast('Progression réinitialisée.');
+            });
+
+            // Formulaire compte
+            els.tabLogin.addEventListener('click', () => switchAuthTab('login'));
+            els.tabRegister.addEventListener('click', () => switchAuthTab('register'));
+            els.btnTogglePwd.addEventListener('click', () => {
+                const isPwd = els.authPassword.type === 'password';
+                els.authPassword.type = isPwd ? 'text' : 'password';
+            });
+            els.authForm.addEventListener('submit', handleAuthSubmit);
+            els.btnToggleChangePwd.addEventListener('click', () => {
+                els.changePwdForm.classList.toggle('hidden');
+            });
+            els.changePwdForm.addEventListener('submit', handleChangePassword);
+            els.btnLogout.addEventListener('click', handleLogout);
+
+            // Raccourcis clavier (A-D / 1-4 pour répondre, Entrée pour suivant, Échap pour fermer les modales)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeStatsModal();
+                    closeAuthModal();
+                    return;
+                }
+                if (!els.viewQuiz.classList.contains('hidden')) {
+                    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                    if (tag === 'input' || tag === 'textarea') return;
+                    const key = e.key.toLowerCase();
+                    if (!quizState.answered) {
+                        const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+                        if (key in map) {
+                            handleAnswerSelection(map[key]);
+                        }
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        goToNextQuestion();
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 11. DÉMARRAGE DE L'APPLICATION
+        // =========================================================================
+
+        function initApp() {
+            applyTheme(userData.preferences.theme || 'dark');
+            bindEvents();
+            renderHome();
+            updateAuthUI();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            ensureCloudReady();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
