@@ -75,6 +75,19 @@
             animation: pulseSoft 0.35s ease-in-out;
         }
     </style>
+    <!-- Configuration Firebase pour la synchronisation multi-appareils sur GitHub Pages -->
+    <script>
+        window.__app_id = "eenglishprep";
+        window.__firebase_config = JSON.stringify({
+            apiKey: "AIzaSyCEViTtaQG51PH_41h_zp377b0YVlMRZ9U",
+            authDomain: "eenglishprep.firebaseapp.com",
+            projectId: "eenglishprep",
+            storageBucket: "eenglishprep.firebasestorage.app",
+            messagingSenderId: "441721352474",
+            appId: "1:441721352474:web:fe2478ad9328449728bca3",
+            measurementId: "G-0PWMF5YP0W"
+        });
+    </script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
 
@@ -629,6 +642,12 @@
                 </button>
             </div>
 
+            <!-- Indicateur d'état du serveur de synchronisation -->
+            <div id="auth-cloud-status" class="rounded-xl px-3.5 py-2 text-[11px] font-semibold flex items-center gap-2 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300">
+                <span id="auth-cloud-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                <span id="auth-cloud-text">Vérification de la synchronisation...</span>
+            </div>
+
             <!-- Vue Déconnecté : Onglets Connexion / Inscription -->
             <div id="auth-logged-out-view" class="space-y-4">
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
@@ -696,7 +715,7 @@
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2">
                             <span id="profile-username" class="font-extrabold text-base text-slate-900 dark:text-white truncate">@utilisateur</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                            <span id="profile-sync-badge" class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                 Synchronisé
                             </span>
@@ -745,6 +764,37 @@
                     <button id="btn-close-auth-bottom" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold">
                         Fermer
                     </button>
+                </div>
+            </div>
+
+            <!-- Transfert universel de win streak par code (fonctionne sur tous les appareils même hors-ligne) -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 space-y-3 bg-slate-50/50 dark:bg-slate-950/40">
+                <button id="btn-toggle-transfer" type="button" class="w-full flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                        </svg>
+                        Transférer ma win streak par code (PC ↔ Téléphone)
+                    </span>
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
+                <div id="transfer-panel" class="hidden space-y-2.5 pt-1">
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Copie ton code de sauvegarde sur cet appareil puis colle-le sur un autre appareil pour restaurer instantanément ta win streak et tes stats.
+                    </p>
+                    <button id="btn-copy-transfer-code" type="button" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 text-xs font-bold transition-colors">
+                        Copier mon code de sauvegarde
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <input id="transfer-import-input" type="text" placeholder="Coller un code PREP1-..."
+                            class="flex-1 min-w-0 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        <button id="btn-import-transfer-code" type="button" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-900 dark:text-white text-xs font-bold transition-colors shrink-0">
+                            Importer
+                        </button>
+                    </div>
+                    <div id="transfer-feedback" class="hidden rounded-xl px-3 py-2 text-xs font-semibold border"></div>
                 </div>
             </div>
         </div>
@@ -3390,16 +3440,21 @@
         const ENSEIRB_EXAM_SECONDS = 20 * 60;
 
         // État cloud & authentification par nom d'utilisateur / mot de passe
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const appId = typeof __app_id !== 'undefined'
+            ? __app_id
+            : (typeof window !== 'undefined' && window.__app_id ? window.__app_id : 'default-app-id');
         let fbApp = null;
         let fbAuth = null;
         let db = null;
         let firebaseUser = null;
         let cloudReady = false;
-        let activeAccount = null; // { username, normalizedUsername, salt, passwordHash }
+        let cloudInitPromise = null;
+        let cloudStatusMessage = "Vérification de la synchronisation...";
+        let activeAccount = null; // { username, normalizedUsername, salt, passwordHash, localOnly? }
         let unsubscribeAccount = null;
         let lastLocalWriteId = null;
         let authModalMode = 'login'; // 'login' | 'register'
+        const inMemoryAccounts = new Map();
 
         /** Retourne l'objet de progression par défaut */
         function getDefaultUserData() {
@@ -3575,7 +3630,6 @@
                     if (!snap.exists()) return;
                     const data = snap.data();
                     if (!activeAccount || activeAccount.normalizedUsername !== normalizedUsername) return;
-                    // Ignore l'écho de notre propre écriture locale
                     if (data.lastWriteId && data.lastWriteId === lastLocalWriteId) return;
                     if (data.progress) {
                         userData = sanitizeUserData(data.progress);
@@ -3593,37 +3647,82 @@
         /** Initialise l'authentification cloud puis restaure la session ou le profil invité */
         async function initCloudAuth() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    cloudReady = false;
-                    updateAuthUI();
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                fbApp = initializeApp(firebaseConfig);
-                fbAuth = getAuth(fbApp);
-                db = getFirestore(fbApp);
+                const rawConfig = typeof __firebase_config !== 'undefined'
+                    ? __firebase_config
+                    : (typeof window !== 'undefined' ? window.__firebase_config : undefined);
 
-                // Authentification obligatoire avant toute requête
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
-                    firebaseUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(fbAuth);
-                    firebaseUser = cred.user;
+                if (!rawConfig) {
+                    cloudReady = false;
+                    cloudStatusMessage = "Mode local (sans serveur cloud sur cet appareil — utilise le code de transfert)";
+                    return false;
                 }
+
+                const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+                if (!firebaseConfig || typeof firebaseConfig !== 'object' || (!firebaseConfig.apiKey && !firebaseConfig.projectId)) {
+                    cloudReady = false;
+                    cloudStatusMessage = "Mode local (serveur cloud non configuré — utilise le code de transfert)";
+                    return false;
+                }
+
+                if (!fbApp) {
+                    fbApp = initializeApp(firebaseConfig);
+                    fbAuth = getAuth(fbApp);
+                    db = getFirestore(fbApp);
+                }
+
+                const rawToken = typeof __initial_auth_token !== 'undefined'
+                    ? __initial_auth_token
+                    : (typeof window !== 'undefined' ? window.__initial_auth_token : undefined);
+
+                if (!firebaseUser) {
+                    if (rawToken) {
+                        try {
+                            const cred = await signInWithCustomToken(fbAuth, rawToken);
+                            firebaseUser = cred.user;
+                        } catch (tokenErr) {
+                            console.warn("Jeton initial refusé, tentative en mode anonyme :", tokenErr);
+                            const cred = await signInAnonymously(fbAuth);
+                            firebaseUser = cred.user;
+                        }
+                    } else {
+                        const cred = await signInAnonymously(fbAuth);
+                        firebaseUser = cred.user;
+                    }
+                }
+
                 cloudReady = Boolean(firebaseUser && db);
+                cloudStatusMessage = cloudReady
+                    ? "Synchronisation cloud automatique active sur tous tes appareils"
+                    : "Mode local (utilise le code de transfert pour changer d'appareil)";
 
                 if (cloudReady) {
                     await restoreCloudSession();
                 }
+                return cloudReady;
             } catch (err) {
                 console.warn("Initialisation cloud indisponible :", err);
                 cloudReady = false;
+                cloudStatusMessage = "Mode local (serveur cloud temporairement injoignable — code de transfert disponible)";
+                return false;
             } finally {
                 applyTheme();
                 renderHome();
                 updateAuthUI();
             }
+        }
+
+        /** Attend la fin de l'initialisation cloud et retente une fois si elle n'était pas prête */
+        async function ensureCloudReady() {
+            if (cloudReady && db && firebaseUser) return true;
+            if (!cloudInitPromise) {
+                cloudInitPromise = initCloudAuth();
+            }
+            const firstTry = await cloudInitPromise;
+            if (firstTry && db && firebaseUser) return true;
+
+            cloudInitPromise = initCloudAuth();
+            const secondTry = await cloudInitPromise;
+            return Boolean(secondTry && db && firebaseUser);
         }
 
         /** Restaure automatiquement le compte connecté sur cet appareil (ou la progression invitée) */
@@ -3642,7 +3741,8 @@
                                     username: acc.username,
                                     normalizedUsername: acc.normalizedUsername,
                                     salt: acc.salt,
-                                    passwordHash: acc.passwordHash
+                                    passwordHash: acc.passwordHash,
+                                    localOnly: false
                                 };
                                 userData = sanitizeUserData(acc.progress);
                                 subscribeToActiveAccount(acc.normalizedUsername);
@@ -3652,7 +3752,6 @@
                     }
                 }
 
-                // Sinon, charge l'éventuelle progression invitée liée à cet appareil
                 const guestSnap = await getDoc(getPrivateGuestDocRef());
                 if (guestSnap.exists()) {
                     const guest = guestSnap.data();
@@ -3667,99 +3766,158 @@
 
         /** Inscription d'un nouveau compte (nom d'utilisateur + mot de passe) */
         async function registerAccount(rawUsername, password) {
-            if (!db || !firebaseUser) {
-                throw new Error("Service de synchronisation indisponible pour le moment.");
-            }
             const check = validateUsername(rawUsername);
             if (!check.ok) throw new Error(check.error);
             if (!password || password.length < 4) {
                 throw new Error("Le mot de passe doit contenir au moins 4 caractères.");
             }
 
-            const accRef = getAccountDocRef(check.normalized);
-            const existing = await getDoc(accRef);
-            if (existing.exists()) {
-                throw new Error("Ce nom d'utilisateur est déjà pris. Choisis-en un autre ou connecte-toi.");
-            }
-
+            const isCloud = await ensureCloudReady();
             const salt = generateSalt();
             const passwordHash = await hashPassword(salt, password);
-            const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-            lastLocalWriteId = writeId;
-
             const cleanProgress = {
                 ...sanitizeUserData(userData),
                 dailyHistory: compactDailyHistory(userData.dailyHistory)
             };
 
-            await setDoc(accRef, {
+            if (isCloud) {
+                try {
+                    const accRef = getAccountDocRef(check.normalized);
+                    const existing = await getDoc(accRef);
+                    if (existing.exists()) {
+                        throw new Error("Ce nom d'utilisateur est déjà pris. Choisis-en un autre ou connecte-toi.");
+                    }
+
+                    const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+                    lastLocalWriteId = writeId;
+
+                    await setDoc(accRef, {
+                        username: check.display,
+                        normalizedUsername: check.normalized,
+                        salt,
+                        passwordHash,
+                        progress: cleanProgress,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now(),
+                        lastWriteId: writeId
+                    });
+
+                    await setDoc(getPrivateSessionDocRef(), {
+                        username: check.display,
+                        normalizedUsername: check.normalized,
+                        passwordHash,
+                        updatedAt: Date.now()
+                    });
+
+                    activeAccount = {
+                        username: check.display,
+                        normalizedUsername: check.normalized,
+                        salt,
+                        passwordHash,
+                        localOnly: false
+                    };
+                    subscribeToActiveAccount(check.normalized);
+                    return { synced: true };
+                } catch (err) {
+                    if (err && err.message && err.message.includes("déjà pris")) {
+                        throw err;
+                    }
+                    console.warn("Bascule en mode local lors de l'inscription :", err);
+                    cloudReady = false;
+                    cloudStatusMessage = "Mode local (serveur cloud injoignable — utilise le code de transfert)";
+                }
+            }
+
+            if (inMemoryAccounts.has(check.normalized)) {
+                throw new Error("Ce nom d'utilisateur est déjà pris dans cette session.");
+            }
+            inMemoryAccounts.set(check.normalized, {
                 username: check.display,
                 normalizedUsername: check.normalized,
                 salt,
                 passwordHash,
-                progress: cleanProgress,
-                createdAt: Date.now(),
-                updatedAt: Date.now(),
-                lastWriteId: writeId
+                progress: cleanProgress
             });
-
-            await setDoc(getPrivateSessionDocRef(), {
-                username: check.display,
-                normalizedUsername: check.normalized,
-                passwordHash,
-                updatedAt: Date.now()
-            });
-
             activeAccount = {
                 username: check.display,
                 normalizedUsername: check.normalized,
                 salt,
-                passwordHash
+                passwordHash,
+                localOnly: true
             };
-            subscribeToActiveAccount(check.normalized);
+            return { synced: false };
         }
 
         /** Connexion à un compte existant depuis n'importe quel appareil */
         async function loginAccount(rawUsername, password) {
-            if (!db || !firebaseUser) {
-                throw new Error("Service de synchronisation indisponible pour le moment.");
-            }
             const check = validateUsername(rawUsername);
             if (!check.ok) throw new Error("Nom d'utilisateur ou mot de passe incorrect.");
             if (!password) throw new Error("Veuillez saisir votre mot de passe.");
 
-            const accRef = getAccountDocRef(check.normalized);
-            const snap = await getDoc(accRef);
-            if (!snap.exists()) {
-                throw new Error("Aucun compte trouvé avec ce nom d'utilisateur.");
+            const isCloud = await ensureCloudReady();
+            if (isCloud) {
+                try {
+                    const accRef = getAccountDocRef(check.normalized);
+                    const snap = await getDoc(accRef);
+                    if (!snap.exists()) {
+                        throw new Error("Aucun compte trouvé avec ce nom d'utilisateur.");
+                    }
+
+                    const acc = snap.data();
+                    const computedHash = await hashPassword(acc.salt || '', password);
+                    if (computedHash !== acc.passwordHash) {
+                        throw new Error("Mot de passe incorrect.");
+                    }
+
+                    await setDoc(getPrivateSessionDocRef(), {
+                        username: acc.username,
+                        normalizedUsername: acc.normalizedUsername,
+                        passwordHash: acc.passwordHash,
+                        updatedAt: Date.now()
+                    });
+
+                    activeAccount = {
+                        username: acc.username,
+                        normalizedUsername: acc.normalizedUsername,
+                        salt: acc.salt,
+                        passwordHash: acc.passwordHash,
+                        localOnly: false
+                    };
+                    userData = sanitizeUserData(acc.progress);
+                    subscribeToActiveAccount(acc.normalizedUsername);
+                    return { synced: true };
+                } catch (err) {
+                    if (err && err.message && (err.message.includes("Aucun compte") || err.message.includes("Mot de passe"))) {
+                        throw err;
+                    }
+                    console.warn("Bascule en mode local lors de la connexion :", err);
+                    cloudReady = false;
+                    cloudStatusMessage = "Mode local (serveur cloud injoignable — utilise le code de transfert)";
+                }
             }
 
-            const acc = snap.data();
-            const computedHash = await hashPassword(acc.salt || '', password);
-            if (computedHash !== acc.passwordHash) {
+            const localAcc = inMemoryAccounts.get(check.normalized);
+            if (!localAcc) {
+                throw new Error("Aucun compte local trouvé. Inscris-toi ou importe ton code de sauvegarde ci-dessous.");
+            }
+            const computedHash = await hashPassword(localAcc.salt || '', password);
+            if (computedHash !== localAcc.passwordHash) {
                 throw new Error("Mot de passe incorrect.");
             }
-
-            await setDoc(getPrivateSessionDocRef(), {
-                username: acc.username,
-                normalizedUsername: acc.normalizedUsername,
-                passwordHash: acc.passwordHash,
-                updatedAt: Date.now()
-            });
-
             activeAccount = {
-                username: acc.username,
-                normalizedUsername: acc.normalizedUsername,
-                salt: acc.salt,
-                passwordHash: acc.passwordHash
+                username: localAcc.username,
+                normalizedUsername: localAcc.normalizedUsername,
+                salt: localAcc.salt,
+                passwordHash: localAcc.passwordHash,
+                localOnly: true
             };
-            userData = sanitizeUserData(acc.progress);
-            subscribeToActiveAccount(acc.normalizedUsername);
+            userData = sanitizeUserData(localAcc.progress);
+            return { synced: false };
         }
 
         /** Modification du mot de passe du compte connecté */
         async function changeAccountPassword(currentPassword, newPassword) {
-            if (!db || !firebaseUser || !activeAccount) {
+            if (!activeAccount) {
                 throw new Error("Tu dois être connecté pour modifier ton mot de passe.");
             }
             if (!newPassword || newPassword.length < 4) {
@@ -3772,31 +3930,41 @@
 
             const newSalt = generateSalt();
             const newHash = await hashPassword(newSalt, newPassword);
-            const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-            lastLocalWriteId = writeId;
-
-            const accRef = getAccountDocRef(activeAccount.normalizedUsername);
             const cleanProgress = {
                 ...sanitizeUserData(userData),
                 dailyHistory: compactDailyHistory(userData.dailyHistory)
             };
 
-            await setDoc(accRef, {
-                username: activeAccount.username,
-                normalizedUsername: activeAccount.normalizedUsername,
-                salt: newSalt,
-                passwordHash: newHash,
-                progress: cleanProgress,
-                updatedAt: Date.now(),
-                lastWriteId: writeId
-            }, { merge: true });
+            if (!activeAccount.localOnly && db && firebaseUser) {
+                const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+                lastLocalWriteId = writeId;
 
-            await setDoc(getPrivateSessionDocRef(), {
-                username: activeAccount.username,
-                normalizedUsername: activeAccount.normalizedUsername,
-                passwordHash: newHash,
-                updatedAt: Date.now()
-            });
+                const accRef = getAccountDocRef(activeAccount.normalizedUsername);
+                await setDoc(accRef, {
+                    username: activeAccount.username,
+                    normalizedUsername: activeAccount.normalizedUsername,
+                    salt: newSalt,
+                    passwordHash: newHash,
+                    progress: cleanProgress,
+                    updatedAt: Date.now(),
+                    lastWriteId: writeId
+                }, { merge: true });
+
+                await setDoc(getPrivateSessionDocRef(), {
+                    username: activeAccount.username,
+                    normalizedUsername: activeAccount.normalizedUsername,
+                    passwordHash: newHash,
+                    updatedAt: Date.now()
+                });
+            } else {
+                inMemoryAccounts.set(activeAccount.normalizedUsername, {
+                    username: activeAccount.username,
+                    normalizedUsername: activeAccount.normalizedUsername,
+                    salt: newSalt,
+                    passwordHash: newHash,
+                    progress: cleanProgress
+                });
+            }
 
             activeAccount.salt = newSalt;
             activeAccount.passwordHash = newHash;
@@ -3806,11 +3974,12 @@
         async function logoutAccount() {
             stopAccountSubscription();
             const preservedTheme = userData.theme;
+            const wasCloud = Boolean(activeAccount && !activeAccount.localOnly);
             activeAccount = null;
             userData = getDefaultUserData();
             userData.theme = preservedTheme;
 
-            if (db && firebaseUser) {
+            if (wasCloud && db && firebaseUser) {
                 try {
                     await deleteDoc(getPrivateSessionDocRef());
                     const guestSnap = await getDoc(getPrivateGuestDocRef());
@@ -3827,6 +3996,134 @@
             updateAuthUI();
             closeAuthModal();
             showToast("Déconnecté. Tu peux te reconnecter à tout moment.");
+        }
+
+        // =========================================================================
+        // CODE DE TRANSFERT MULTI-APPAREILS (EXPORT / IMPORT PORTABLE)
+        // =========================================================================
+
+        function utf8ToBase64Url(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function base64UrlToUtf8(b64) {
+            const normalized = b64.replace(/-/g, '+').replace(/_/g, '/');
+            const pad = normalized.length % 4 === 0 ? '' : '='.repeat(4 - (normalized.length % 4));
+            const binary = atob(normalized + pad);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        /** Compresse une liste d'identifiants numériques en intervalles compacts */
+        function compressIds(ids) {
+            const sorted = Array.from(new Set((ids || []).map(Number).filter(Number.isFinite))).sort((a, b) => a - b);
+            const ranges = [];
+            for (let i = 0; i < sorted.length; i++) {
+                const start = sorted[i];
+                let end = start;
+                while (i + 1 < sorted.length && sorted[i + 1] === end + 1) {
+                    end = sorted[++i];
+                }
+                ranges.push(start === end ? start : [start, end]);
+            }
+            return ranges;
+        }
+
+        /** Décompresse les intervalles d'identifiants */
+        function decompressIds(ranges) {
+            const result = [];
+            if (!Array.isArray(ranges)) return result;
+            ranges.forEach((item) => {
+                if (typeof item === 'number') {
+                    result.push(item);
+                } else if (Array.isArray(item) && item.length === 2) {
+                    for (let n = item[0]; n <= item[1] && result.length < QUESTION_BANK.length; n++) {
+                        result.push(n);
+                    }
+                }
+            });
+            return result;
+        }
+
+        /** Génère un code portable PREP1-... contenant la win streak, les stats et les questions vues */
+        function generateTransferCode() {
+            const compactDays = {};
+            Object.entries(userData.dailyHistory || {}).forEach(([k, v]) => {
+                if (v && typeof v === 'object') {
+                    compactDays[k] = [v.score || 0, v.total || QUESTIONS_PER_QUIZ];
+                }
+            });
+            const payload = {
+                v: 1,
+                u: activeAccount ? activeAccount.username : '',
+                d: compactDays,
+                t: [userData.totalQuizzes, userData.totalAnswered, userData.totalCorrect, userData.bestScore],
+                c: userData.categoryStats || {},
+                p: [userData.theme, userData.track, userData.autoTranslation ? 1 : 0, userData.timerEnabled ? 1 : 0, userData.practiceLength],
+                s: compressIds(userData.seenIds)
+            };
+            return `PREP1-${utf8ToBase64Url(JSON.stringify(payload))}`;
+        }
+
+        /** Restaure la win streak et la progression à partir d'un code PREP1-... */
+        function importTransferCode(rawCode) {
+            const cleaned = (rawCode || '').trim();
+            if (!cleaned.startsWith('PREP1-')) {
+                throw new Error("Code invalide : il doit commencer par « PREP1- ».");
+            }
+            const parsed = JSON.parse(base64UrlToUtf8(cleaned.slice(6)));
+            if (!parsed || parsed.v !== 1) {
+                throw new Error("Format de code non reconnu.");
+            }
+
+            const restoredHistory = {};
+            Object.entries(parsed.d || {}).forEach(([dateKey, pair]) => {
+                if (Array.isArray(pair) && pair.length >= 2) {
+                    restoredHistory[dateKey] = { score: Number(pair[0]) || 0, total: Number(pair[1]) || QUESTIONS_PER_QUIZ };
+                }
+            });
+
+            const totals = Array.isArray(parsed.t) ? parsed.t : [0, 0, 0, null];
+            const prefs = Array.isArray(parsed.p) ? parsed.p : ['dark', 'all', 0, 0, 10];
+
+            userData = sanitizeUserData({
+                theme: prefs[0] || 'dark',
+                track: prefs[1] || 'all',
+                autoTranslation: Boolean(prefs[2]),
+                timerEnabled: Boolean(prefs[3]),
+                practiceLength: Number(prefs[4]) || 10,
+                totalQuizzes: Number(totals[0]) || 0,
+                totalAnswered: Number(totals[1]) || 0,
+                totalCorrect: Number(totals[2]) || 0,
+                bestScore: totals[3] === null || totals[3] === undefined ? null : Number(totals[3]),
+                dailyHistory: restoredHistory,
+                categoryStats: parsed.c || {},
+                seenIds: decompressIds(parsed.s)
+            });
+
+            if (parsed.u && !activeAccount) {
+                const check = validateUsername(parsed.u);
+                if (check.ok) {
+                    const salt = generateSalt();
+                    activeAccount = {
+                        username: check.display,
+                        normalizedUsername: check.normalized,
+                        salt,
+                        passwordHash: '',
+                        localOnly: true
+                    };
+                }
+            }
+
+            saveUserData(userData);
+            applyTheme();
+            renderHome();
+            updateAuthUI();
+            return calculateStreak(userData.dailyHistory);
         }
 
         /** Retourne le pool de questions correspondant au programme choisi ('all', 'toeic' ou 'tech') */
@@ -4072,11 +4369,23 @@
 
         /** Sauvegarde les données utilisateur dans le cloud (compte connecté ou profil invité) */
         function saveUserData(data) {
-            if (!db || !firebaseUser) return;
             const cleanProgress = {
                 ...sanitizeUserData(data),
                 dailyHistory: compactDailyHistory(data.dailyHistory)
             };
+
+            if (activeAccount && activeAccount.localOnly) {
+                inMemoryAccounts.set(activeAccount.normalizedUsername, {
+                    username: activeAccount.username,
+                    normalizedUsername: activeAccount.normalizedUsername,
+                    salt: activeAccount.salt,
+                    passwordHash: activeAccount.passwordHash,
+                    progress: cleanProgress
+                });
+                return;
+            }
+
+            if (!db || !firebaseUser) return;
             const writeId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
             lastLocalWriteId = writeId;
 
@@ -4241,6 +4550,9 @@
             modalAuth: document.getElementById('modal-auth'),
             authModalTitle: document.getElementById('auth-modal-title'),
             authModalSubtitle: document.getElementById('auth-modal-subtitle'),
+            authCloudStatus: document.getElementById('auth-cloud-status'),
+            authCloudDot: document.getElementById('auth-cloud-dot'),
+            authCloudText: document.getElementById('auth-cloud-text'),
             btnCloseAuth: document.getElementById('btn-close-auth'),
             btnCloseAuthBottom: document.getElementById('btn-close-auth-bottom'),
             authLoggedOutView: document.getElementById('auth-logged-out-view'),
@@ -4259,6 +4571,7 @@
             btnAuthSubmitText: document.getElementById('btn-auth-submit-text'),
             profileAvatar: document.getElementById('profile-avatar'),
             profileUsername: document.getElementById('profile-username'),
+            profileSyncBadge: document.getElementById('profile-sync-badge'),
             profileSyncMeta: document.getElementById('profile-sync-meta'),
             profileStreak: document.getElementById('profile-streak'),
             profileQuizzes: document.getElementById('profile-quizzes'),
@@ -4269,6 +4582,12 @@
             newPassword: document.getElementById('new-password'),
             btnSaveNewPwd: document.getElementById('btn-save-new-pwd'),
             btnLogout: document.getElementById('btn-logout'),
+            btnToggleTransfer: document.getElementById('btn-toggle-transfer'),
+            transferPanel: document.getElementById('transfer-panel'),
+            btnCopyTransferCode: document.getElementById('btn-copy-transfer-code'),
+            transferImportInput: document.getElementById('transfer-import-input'),
+            btnImportTransferCode: document.getElementById('btn-import-transfer-code'),
+            transferFeedback: document.getElementById('transfer-feedback'),
 
             toast: document.getElementById('toast'),
             toastContent: document.getElementById('toast-content')
@@ -4281,18 +4600,35 @@
         function updateAuthUI() {
             const streak = calculateStreak(userData.dailyHistory);
 
+            els.authCloudText.textContent = cloudStatusMessage;
+            if (cloudReady) {
+                els.authCloudStatus.className = "rounded-xl px-3.5 py-2 text-[11px] font-semibold flex items-center gap-2 border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+                els.authCloudDot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+            } else {
+                els.authCloudStatus.className = "rounded-xl px-3.5 py-2 text-[11px] font-semibold flex items-center gap-2 border border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+                els.authCloudDot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+            }
+
             if (activeAccount) {
-                // Bouton header en état connecté
+                const isLocal = Boolean(activeAccount.localOnly);
                 els.btnOpenAuth.className = "px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold";
                 els.authBtnDot.classList.remove('hidden');
+                els.authBtnDot.className = isLocal
+                    ? "w-2 h-2 rounded-full bg-amber-400 shrink-0"
+                    : "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
                 els.authBtnIcon.classList.add('hidden');
                 els.authBtnLabel.textContent = `@${activeAccount.username}`;
 
-                // Bandeau d'accueil en état synchronisé
-                els.syncBanner.className = "rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/[0.07] border border-emerald-500/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
-                els.syncBannerIcon.className = "w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/25";
+                els.syncBanner.className = isLocal
+                    ? "rounded-2xl bg-amber-500/[0.06] dark:bg-amber-500/[0.07] border border-amber-500/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    : "rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/[0.07] border border-emerald-500/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                els.syncBannerIcon.className = isLocal
+                    ? "w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 border border-amber-500/25"
+                    : "w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/25";
                 els.syncBannerTitle.textContent = `Connecté en tant que @${activeAccount.username}`;
-                els.syncBannerSub.textContent = `Ta win streak (${streak} j) et tes statistiques sont synchronisées sur tous tes appareils.`;
+                els.syncBannerSub.textContent = isLocal
+                    ? `Win streak active (${streak} j) en mode local. Ouvre « Mon compte » pour copier ton code de transfert.`
+                    : `Ta win streak (${streak} j) et tes statistiques sont synchronisées sur tous tes appareils.`;
                 els.syncBannerActions.innerHTML = `
                     <button id="btn-banner-manage" type="button" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-colors">
                         Mon compte
@@ -4301,21 +4637,29 @@
                 const btnManage = document.getElementById('btn-banner-manage');
                 if (btnManage) btnManage.addEventListener('click', () => openAuthModal('profile'));
 
-                els.statsStorageSubtitle.textContent = `Synchronisé avec le compte @${activeAccount.username}`;
+                els.statsStorageSubtitle.textContent = isLocal
+                    ? `Compte local @${activeAccount.username} · Transfert par code disponible`
+                    : `Synchronisé avec le compte @${activeAccount.username}`;
 
-                // Mise à jour du profil dans la modal
                 els.profileAvatar.textContent = activeAccount.username.slice(0, 2).toUpperCase();
                 els.profileUsername.textContent = `@${activeAccount.username}`;
+                if (isLocal) {
+                    els.profileSyncBadge.className = "inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/20";
+                    els.profileSyncBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Mode local';
+                    els.profileSyncMeta.textContent = "Utilise le code de transfert ci-dessous pour changer d'appareil";
+                } else {
+                    els.profileSyncBadge.className = "inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20";
+                    els.profileSyncBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Synchronisé';
+                    els.profileSyncMeta.textContent = "Win streak et stats sauvegardés en temps réel";
+                }
                 els.profileStreak.textContent = `${streak} j`;
                 els.profileQuizzes.textContent = String(userData.totalQuizzes);
             } else {
-                // Bouton header en état invité
                 els.btnOpenAuth.className = "px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-950 border border-transparent transition-all flex items-center gap-1.5 text-xs sm:text-sm font-bold shadow-sm";
                 els.authBtnDot.classList.add('hidden');
                 els.authBtnIcon.classList.remove('hidden');
                 els.authBtnLabel.textContent = "Connexion";
 
-                // Bandeau d'accueil en état invité
                 els.syncBanner.className = "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm";
                 els.syncBannerIcon.className = "w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-700";
                 els.syncBannerTitle.textContent = "Garde ta win streak sur tous tes appareils";
@@ -4371,10 +4715,14 @@
             els.changePwdFeedback.classList.add('hidden');
             els.changePwdForm.classList.add('hidden');
             els.changePwdForm.reset();
+            els.transferFeedback.classList.add('hidden');
+            els.transferPanel.classList.toggle('hidden', cloudReady);
 
             if (activeAccount) {
                 els.authModalTitle.textContent = "Mon compte";
-                els.authModalSubtitle.textContent = "Synchronisation active sur tous tes appareils";
+                els.authModalSubtitle.textContent = activeAccount.localOnly
+                    ? "Session active · Code de transfert disponible ci-dessous"
+                    : "Synchronisation active sur tous tes appareils";
                 els.authLoggedOutView.classList.add('hidden');
                 els.authLoggedInView.classList.remove('hidden');
                 updateAuthUI();
@@ -5286,11 +5634,15 @@
 
             try {
                 if (authModalMode === 'register') {
-                    await registerAccount(username, password);
-                    showToast(`Compte @${activeAccount.username} créé et synchronisé !`);
+                    const res = await registerAccount(username, password);
+                    showToast(res.synced
+                        ? `Compte @${activeAccount.username} créé et synchronisé !`
+                        : `Compte @${activeAccount.username} créé (mode local · code de transfert prêt) !`);
                 } else {
-                    await loginAccount(username, password);
-                    showToast(`Bon retour @${activeAccount.username} !`);
+                    const res = await loginAccount(username, password);
+                    showToast(res.synced
+                        ? `Bon retour @${activeAccount.username} !`
+                        : `Connecté en mode local (@${activeAccount.username}) !`);
                 }
                 applyTheme();
                 renderHome();
@@ -5301,6 +5653,50 @@
             } finally {
                 els.btnAuthSubmit.disabled = false;
                 els.btnAuthSubmitText.textContent = authModalMode === 'register' ? "Créer mon compte" : "Se connecter";
+            }
+        });
+
+        // Transfert manuel par code (copier / importer)
+        els.btnToggleTransfer.addEventListener('click', () => {
+            els.transferPanel.classList.toggle('hidden');
+            els.transferFeedback.classList.add('hidden');
+        });
+
+        els.btnCopyTransferCode.addEventListener('click', () => {
+            try {
+                const code = generateTransferCode();
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                els.transferFeedback.className = "rounded-xl px-3 py-2 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+                els.transferFeedback.textContent = "Code copié ! Colle-le dans « Importer » sur ton autre appareil.";
+                els.transferFeedback.classList.remove('hidden');
+                showToast("Code de sauvegarde copié !");
+            } catch (err) {
+                els.transferFeedback.className = "rounded-xl px-3 py-2 text-xs font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300";
+                els.transferFeedback.textContent = "Impossible de copier automatiquement le code.";
+                els.transferFeedback.classList.remove('hidden');
+            }
+        });
+
+        els.btnImportTransferCode.addEventListener('click', () => {
+            try {
+                const streak = importTransferCode(els.transferImportInput.value);
+                els.transferImportInput.value = '';
+                els.transferFeedback.className = "rounded-xl px-3 py-2 text-xs font-semibold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+                els.transferFeedback.textContent = `Progression restaurée avec succès (win streak : ${streak} j) !`;
+                els.transferFeedback.classList.remove('hidden');
+                showToast(`Win streak (${streak} j) et stats restaurées !`);
+            } catch (err) {
+                els.transferFeedback.className = "rounded-xl px-3 py-2 text-xs font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-300";
+                els.transferFeedback.textContent = err && err.message ? err.message : "Code invalide ou incomplet.";
+                els.transferFeedback.classList.remove('hidden');
             }
         });
 
@@ -5363,7 +5759,7 @@
             updateAuthUI();
             updateCountdown();
             setInterval(updateCountdown, 1000);
-            initCloudAuth();
+            cloudInitPromise = initCloudAuth();
         }
 
         if (document.readyState === 'loading') {
